@@ -4662,7 +4662,9 @@ function labRender() {
         var x = e.voorstel && e.voorstel[ch.key];
         return x ? '<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;"><span style="color:' + ch.color + ';">' + ch.label + '</span><b style="color:#e5e7eb;">' + x[0] + '°-' + x[1] + '°</b></div>' : '';
       }).join('')
-      + '<div style="font-size:11px;color:#6b7280;margin-top:8px;">' + labEsc(e.materiaal) + ' · ' + labEsc(e.dikte) + ' mm · ' + labEsc(e.zpm) + ' ZPM · apart bewaard in het Lab</div></div></div>';
+      + '<div style="font-size:11px;color:#6b7280;margin-top:8px;">' + labEsc(e.materiaal) + ' · ' + labEsc(e.dikte) + ' mm · ' + labEsc(e.zpm) + ' ZPM · apart bewaard in het Lab</div>'
+      + '<button onclick="labOptieKies()" style="width:100%;margin-top:10px;background:#0f1520;border:1px solid #22c55e;border-radius:4px;color:#22c55e;font-family:Rajdhani,sans-serif;font-weight:700;font-size:16px;padding:12px;cursor:pointer;">💾 Bewaar als optie in een recept</button>'
+      + '<div id="lab-optie-lijst"></div></div></div>';
   }
   for (var i = n - 1; i >= 0; i--) html += labRondeHTML(_lab.rondes[i], i, i === n - 1);
   el.innerHTML = html;
@@ -4698,6 +4700,90 @@ async function labKlaar(i) {
   };
   labRender();
   try { await labOpslaan(); toast('Perfecte setting bewaard in het Lab'); } catch (e) { toast('Opslaan mislukt', true); }
+}
+
+
+// ── Lab-uitkomst als OPTIE in een recept (optimaal blijft ongemoeid) ──
+async function labOptieKies() {
+  var e = _lab.eind; if (!e) return;
+  var el = document.getElementById('lab-optie-lijst');
+  el.innerHTML = '<div style="font-size:12px;color:#6b7280;padding:10px 0;">Recepten laden...</div>';
+  try {
+    var data = await fbGet('recepten');
+    _recepten = data ? Object.entries(data).map(function(kv) { return Object.assign({}, kv[1], { _key: kv[0] }); }) : [];
+  } catch (x) { el.innerHTML = '<div style="color:#ef4444;font-size:12px;padding:10px 0;">Recepten laden mislukt</div>'; return; }
+  var lijst = _recepten.filter(function(r) { return r.material === e.materiaal; });
+  lijst.sort(function(a, b) {
+    return Math.abs((parseFloat(a.thickness) || 0) - e.dikte) - Math.abs((parseFloat(b.thickness) || 0) - e.dikte);
+  });
+  if (!lijst.length) { el.innerHTML = '<div style="font-size:12px;color:#f59e0b;padding:10px 0;">Geen recept met materiaal ' + labEsc(e.materiaal) + '. Maak eerst een recept aan.</div>'; return; }
+  el.innerHTML = '<div style="font-size:11px;color:#6b7280;margin:10px 0 6px;">Kies het recept (zelfde materiaal, dichtstbijzijnde dikte eerst):</div>'
+    + lijst.slice(0, 15).map(function(r) {
+      var vrij = labVrijeOptie(r);
+      return '<button ' + (vrij ? '' : 'disabled ') + 'onclick="labOptieForm(\'' + r._key + '\')" style="width:100%;text-align:left;background:#0a0e16;border:1px solid #1a2540;border-radius:4px;color:#e5e7eb;font-size:13px;padding:10px 12px;margin-bottom:6px;cursor:pointer;opacity:' + (vrij ? 1 : .4) + ';">'
+        + '<b>' + labEsc((r.klant ? r.klant + ' · ' : '') + (r.klantnaam || 'Recept')) + '</b> · ' + labEsc(r.width) + '×' + labEsc(r.length) + ' cm · ' + labEsc(r.thickness) + ' mm · ' + labEsc(r.speed) + ' ZPM'
+        + '<br><span style="font-size:11px;color:#6b7280;">' + (vrij ? 'wordt Optie ' + vrij : 'alle 8 opties vol') + '</span></button>';
+    }).join('');
+}
+
+function labOptieForm(key) {
+  var r = _recepten.find(function(x) { return x._key === key; });
+  if (!r) return;
+  var nr = labVrijeOptie(r);
+  var st = 'width:100%;background:#0a0e16;border:1px solid #1a2540;border-radius:4px;color:#e5e7eb;font-size:15px;padding:10px;margin:2px 0 8px;box-sizing:border-box;';
+  var lb = 'font-size:10px;color:#6b7280;letter-spacing:.15em;';
+  document.getElementById('lab-optie-lijst').innerHTML =
+    '<div style="margin-top:10px;font-size:13px;color:#22c55e;"><b>Wordt Optie ' + nr + '</b> in recept ' + labEsc(r.klantnaam || r.klant || '') + '</div>'
+    + '<div style="' + lb + 'margin-top:8px;">ORDERNUMMER</div><input id="lo-order" style="' + st + '">'
+    + '<div style="' + lb + '">KLANTNUMMER</div><input id="lo-klant" value="' + labEsc(r.klant || '') + '" style="' + st + '">'
+    + '<div style="' + lb + '">KLANTNAAM</div><input id="lo-naam" value="' + labEsc(r.klantnaam || '') + '" style="' + st + '">'
+    + '<div style="' + lb + '">OPMERKING</div><input id="lo-opm" style="' + st + '">'
+    + '<button onclick="labOptieOpslaan(\'' + key + '\')" style="width:100%;background:#22c55e;border:none;border-radius:4px;color:#000;font-family:Rajdhani,sans-serif;font-weight:700;font-size:18px;padding:12px;cursor:pointer;">✓ Opslaan als optie</button>'
+    + '<button onclick="labOptieKies()" style="width:100%;margin-top:6px;background:none;border:1px solid #1a2540;border-radius:4px;color:#6b7280;font-size:13px;padding:8px;cursor:pointer;">Ander recept kiezen</button>';
+}
+
+function labVrijeOptie(r) {
+  for (var n = 1; n <= 8; n++) { var o = r.opties && r.opties[n]; if (!o || typeof o !== 'object' || !o.operator) return n; }
+  return 0;
+}
+
+async function labOptieOpslaan(key) {
+  var e = _lab.eind; if (!e) return;
+  var r = _recepten.find(function(x) { return x._key === key; });
+  if (!r) return;
+  var nr = labVrijeOptie(r);
+  if (!nr) { toast('Alle 8 opties vol', true); return; }
+  var opt = {};
+  CHANNELS.forEach(function(ch) {
+    var x = e.voorstel && e.voorstel[ch.key];
+    if (x) { opt[ch.key + '_on'] = x[0]; opt[ch.key + '_off'] = x[1]; }
+    else { opt[ch.key + '_on'] = r[ch.key + '_on'] || 0; opt[ch.key + '_off'] = r[ch.key + '_off'] || 0; }
+  });
+  var ex = e.extra || {};
+  if (ex.dv_start) opt.start_doorvoer = String(ex.dv_start);
+  if (ex.dv_stop) opt.stop_doorvoer = String(ex.dv_stop);
+  if (ex.afneem_mm) opt.afneem_mm = String(ex.afneem_mm);
+  if (ex.afneem_gr) opt.afneem_moment = String(ex.afneem_gr);
+  opt.operator = _operator || '';
+  opt.datum = new Date().toISOString().split('T')[0];
+  var gv = function(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  var kl = gv('lo-klant'), ord = gv('lo-order');
+  opt.naam = 'Lab perfect' + (ord ? ' · order ' + ord : (kl ? ' · ' + kl : ''));
+  opt.klant = kl;
+  opt.klantnaam = gv('lo-naam');
+  opt.ordernummer = ord;
+  if (gv('lo-opm')) opt.opmerking = gv('lo-opm');
+  opt.recept_maat = (r.width || '') + 'x' + (r.length || '') + ' cm / ' + (r.thickness || '') + ' mm';
+  if (_lab.key) opt.lab_sessie = _lab.key;
+  try {
+    await fbPatch('recepten/' + key, { ['opties/' + nr]: opt });
+    if (!r.opties) r.opties = {};
+    r.opties[nr] = opt;
+    _lab.eind.optie = { recept: key, nr: nr };
+    try { await labOpslaan(); } catch (x) {}
+    toast('Bewaard als Optie ' + nr + ' in dat recept');
+    document.getElementById('lab-optie-lijst').innerHTML = '<div style="color:#22c55e;font-size:13px;padding:10px 0;">✓ Opgeslagen als Optie ' + nr + ' ("Lab perfect")</div>';
+  } catch (x) { toast('Opslaan mislukt', true); }
 }
 
 // ── bewaren (apart van recepten: Firebase "lab") ──
