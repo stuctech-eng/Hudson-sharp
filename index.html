@@ -149,11 +149,16 @@ body{background:#070a10;color:#c8d8e8;font-family:'Share Tech Mono',monospace;mi
 .fullscreen.active{display:flex;}
 .fullscreen-bar{background:#0f1520;border-bottom:2px solid #f59e0b;height:56px;display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0;}
 
+/* GEEN ZOOM: dubbeltik-zoom uit, invoervelden minstens 16px (iOS zoomt anders bij focus) */
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;}
+button,[onclick],input,select,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+#home-zoek,#zoek-input,#admin-api-key-input,#henk-b,#henk-l,#henk-d,#henk-input{font-size:16px!important;}
+
 /* NUMPAD */
 .np-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;}
 .foto-label-btn{background:#141d2e;border:1px solid #1a2540;border-radius:6px;color:#e5e7eb;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;padding:14px 8px;cursor:pointer;text-align:center;}
 .foto-label-btn:active,.foto-label-btn.actief{background:#22c55e22;border-color:#22c55e;color:#22c55e;}
-.np-btn{background:#141d2e;border:1px solid #1a2540;border-radius:6px;color:#e5e7eb;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;padding:18px 0;cursor:pointer;text-align:center;}
+.np-btn{background:#141d2e;border:1px solid #1a2540;border-radius:6px;color:#e5e7eb;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:26px;padding:18px 0;cursor:pointer;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:64px;}
 .np-btn:active{background:#f59e0b;color:#000;}
 
 /* LABEL */
