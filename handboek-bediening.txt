@@ -1,0 +1,1012 @@
+HANDBOEK HUDSON SHARP 5750W - BEDIENING (hoofdstuk 5.1, 5.2 run/recept-schermen) EN DAGELIJKS/WEKELIJKS ONDERHOUD (6.1-6.2). OCR-tekst, kan fouten bevatten.
+5.1.1 Lip grootte
+oH ¢
+Figuur 113 — Schakelaar Lip grootte
+Met deze schakelaar kunnen we de grootte van
+de lip aanpassen. De schakelaar gaat de positie
+van de sensor(en) op de afwikkelaar
+verplaatsen, zodat de film meer naar links of
+naar rechts door de vouwdriehoek gaat. Dit
+resulteert na het vouwen in een grotere of een
+kleinere lip.
+5750W High Speed Wicketer
+5.1.2 Film geleiding
+el)
+Figuur 114 — Schakelaar film geleiding
+Met deze schakelaar kunnen we de positie van
+de vouwdriehoek veranderen, zodat de film een
+goede positie heeft bij het intreden van de
+invoerrollen.
+10]
+ee a oa —— soe -
+-_. wen 2 Oe .e& Te §
+so ——— OF a «
+--- deel2 pagina 15 ---
+Elektrisch
+5.1.3 Jog machine
+wv”
+C
+Figuur 115 —- Drukknop Jog machine
+Zolang deze drukknop bedient is, zullen de
+wicketmolen en de elastische riempjes draaien.
+5.1.4 Positie stapelaar
+ay /amz/ay
+ORGS,
+Figuur 116 — Schakelaar positie stapelaar
+Door deze schakelaar links of rechts te
+bewegen brengen we de stapelaar dichter of
+verder van de operatorzijde. Dit om de
+stapelgaten juist over de stapelpinnen te
+brengen.
+5.1.5 Positie stapelpinnen
+by /amr/a9
+Se
+Figuur 117 — Schakelaar positie stapelpinnen
+Naargelang we een kleine of een grote zak
+produceren, moeten we de stapelpinnen verder
+of dichter naar de vacuum armen verplaatsen.
+Hier ook om de stapelgaten juist over de
+stapelpinnen te laten vallen.
+102
+Hupson-S
+DUNC SHARE.
+5.1.6 Afstand tuss en stapelpinnen
+arpa
+Figuur 118 — Schakdaar afstand stapelpinnen
+Door deze schakelaar in de min of de plus
+stand te bewegen, kunnen we de afstand tussen
+de stapelpinnen onderling verkleinen of
+vergroten.
+5.1.7 Lasmes
+Figuur 119 — Schakelaar lasmes
+Wanneer de schakelaar in de linkse positie
+staat, hoort men een geluidssignaal en zal het
+lasmes naar beneden gaan. Deze zal zolang
+beneden blijven tot dat de schakelaar weer in
+zijn nulpositie wordt geplaatst. Wanneer men
+de schakelaar in de rechtse positie plaatst, dan
+zal men eveneens het geluidssignaal horen en
+zal het lasmes een cyclus maken. Dit wil
+zeggen een korte beweging neerwaarts en
+onmiddellijk terug naar zijn rustpositie.
+OPGELET |
+ALS HET LASMES TE LANG IN DE
+BENEDEN POSITIE STAAT, KAN
+DEZE SCHADE TEWEEGBRENGEN
+OP DE LASROL!
+3750W High Speed Wicketer
+--- deel2 pagina 16 ---
+Hupson-SHARP
+SG aes ean ee
+5.1.8 Jog doorvoerrollen
+c)
+Figuur 120 — Schakelaar doorvoerrollen JOG/CONT
+Wanneer men de schakelaar in de rechtse
+positie ; houdt, dan hoort men een
+geluidssignaal en Zullen de doorvoerrollen
+draaien. Als men de schakelaar loslaat en
+onmiddellijk terug activeert in dezelfde
+nichting, dan zal men geen signaal meer horen
+en Zullen de doorvoerrollen met een tragere
+snelheid draaien. Wanneer men de schakelaar
+in de linkse positie plaatst dan gebeurt dezelfde
+actle, maar men moet de schakelaar niet
+vasthouden in zijn positie. Ook hier is de korte
+beweging van toepassing zodat de
+doorvoerrollen ook in de vaste stand met een
+tragere snelheid kunnen blijven draaien.
+Gelijktijdig met de doorvoerrollen worden de
+blazers tussen de doorvoerrollen bediend, dit
+om opstropping van de film tegen te gaan.
+5.1.9 Reset noodstop
+u
+Figuur 121 — Reset noodstop
+Deze drukknop moet men indrukken na een
+noodstop om de machine te resetten. Na het
+opstarten van de machine moet men ook de
+machine resetten alvorens men de machine kan
+starten. Als de oranje signaallamp brandt, is de
+machine gereset.
+5750W High Speed Wicketer
+Elektrisch
+5.1.10 Noodstop machine
+Figuur 122 — Noodstop
+Deze drukknop moet men gebruiken als er
+gevaarlijke situaties gecreéerd worden er/of als
+er iets mis loopt met de machine. Rond de
+machine staan een aantal van deze
+drukknoppen zodat men zo snel mogelik kan
+ingrijpen bij een voorval.
+5.1.11 Stop machine
+Figuur 123 — Stop machine
+Wanneer men op deze drukknop duwt, dan zal
+de machine op een normale manier stoppen.
+5.1.12 Start machine
+©
+Figuur 124 — Drukknop start machine
+Als men op de start drukknop duwt zal de
+machine starten nadat het geluidssignaal is
+gestopt. De rode signaallamp zal melden dat de
+machine in werking is.
+SECTIE 5.2 B&R AANRAAKSCHERM
+Het B&R aanraakscherm heeft als doel de
+machine op een gemakkelijke manier te
+kunnen bedienen. De volgende pagina's geven
+103
+--- deel2 pagina 17 ---
+“=
+= 3
+ma.
+on
+=
+=
+\]
+104
+|
+:
+4
+a
+7
+J
+Me
+th
+ie
+i
+Elektrisch
+een overzicht van de verschillende schermen
+die kunnen voorkomen op de machine. De
+meeste schermen zijn rechtstreeks toegankelijk
+en enkele schermen bevinden zich onder een
+Paswoord. Onder de paswoordschermen Zijn ef
+schermen toegankelijk voor de operator en
+schermen voor de Huds on-Sharp enginieur.
+Hupson-SHARP
+@
+NOTA: Wanneer men in een actief scherm
+een parameter heeft veranderd moet men
+telkens op het VINKJE duwen om de
+waarde te bevestigen.
+3750W High Speed Wicketer
+--- deel2 pagina 18 ---
+@. Me ene YUM ea Gs «.
+Ajuo dieyg-uospny <—__— Psomsseg J93se yy << -—_—___ res
+Pe Lee ial /
+on ‘
+4 Heemee sutasee @ rain, Bi ot oe oe
+aa MS MOTO] ee tere
+. — = I L
+SY SST? SSeS NS MPS Seen | | a kd |! lw
+. * *
+, \ SR
+ix |*oeary
+[et mmtawy
+At
+4U41P5S AhUMUOe be Bantes |
+°F 198% Sma ate mms “ ]
+>
+—
+OO cscnmteee,
+oma
+2etdey erease D rma fannaegy
+PAVIIS-KOSaNT]
+MAAN LLELTOODETHUNTTGG.2T HD 84) | ERETEY ~
+|e MANr aro OM rem 11 ehd Lavenperery >
+Senne bys ro PRPS creates EE Gry ’
+uberinebeubidelteta TT ,
+AAeV Nid Mendes cremrese ery 38 Ase ePAaNarwe -
+24084 dkaiae paws @D mr dn pee
+avg NOSATIfY
+; s bie gg
+3 Pies ce es - (F
+ee ay
+bare pag t 5_ WAR Re |
+— Se 3; hee. pes
+1 Bag , mee 3-5 24
+fe <4 * 3 itm 7 a Bee |
+ere? 2 eed ee
+. By eee oe BI
+, ace ; BER = Be
+~~ , Riss “2 Ve — . 2a,
++ pay I iigk r] wily ered
+t @eeWiht pice t ice} neee
+yh area} Sek rt |
+ae he & BSE | 5 ys =! |
+tpn teed bre AOMORI ©" AGES ]
+Ru ea
+Ta bee
+Ween Ww are
+- OSs Cr 09 O68 6e er eres ene
+|
+t2ettea “40554 Jay A4t&
+GA ANNUM ROA Bude has uy
+--- deel2 pagina 19 ---
+a | ee | | ore |
+Hupson- SHARP
+aes
+5.2.1 Navigatie scherm "SCREEN
+HOPPER"
+Bij het opstarten van de machine komen we bi
+het "SCREEN HOPPER" scherm terecht. Dit
+scherm fungeert als navigatie scherm tussen
+alle hoofdschermen. In dit scherm staat bij elke
+selectie toets een korte scherm omschrijving en
+«
+Ul
+tUDSON-
+Converting xuipracnt Screen hopper
+~
+P aa
+Tw 5 ra ay
+|
+A ig eg! a
+x 40 Yo. dh, ‘
+We LI ee
+,* a . ;
++ | Whew Laven
+* ey RAs Be oe hh ak oD,
+> Wear eas
+Te Aaewann
+| Toe
+mA S Sek ®
+¥ ul
+7
+wisererwy
+~\ =
+Elektrisch
+een symbool afgebeeld dat steeds terugkeert
+tidens het navigeren. Drukken we bijvoorbeeld
+op de toets 'go to run screen’ dan komen we in
+het "RUN SCREEN" terecht. D.w.z. overal
+waar we op het - symbooltje drukken,
+keren we steeds terug naar het "RUN
+SCREEN".
+$3 Hudson-Sharp only
+ae
+everwhere ey eo
+Figuur 125 - "SCREEN HOPPER" scherm
+5750W High Speed Wicketer
+107
+--- deel2 pagina 20 ---
+Elektrisc Hupson-S
+ktrisch —
+Omschrijving "RUN" scherm
+: ane cn Sa
+ale NR in rete ae Lath PET itl) hae
+— ge
+a ding tet Had a hil a Toe
+LLL eT
+Metuelpecatereuter mee |
+Lie : + 7 {
+abul wae Atoverent
+7 we Alorateat
+we Kf fie
+| Se f
+Figuur 126 - "SCREEN HOPPER" scherm
+Vanuit dit scherm kunnen we alle
+hoofdinstellingen uitlezen en aanpassen zoals ec komt er _soms een slot (6 )
+temperatuur lasmes, doorvoorlengte, snelheid, tevoorschijn, d.w.z. dat deze P Gram eters met
+, instelbaar zijn tijdens het oplichten van dit slot.
+o Samengevat alle instellingen nodig tijdens
+productie van de machine. Naast enkele
+Tekstophet | Verklaring Typische Min-Max instelling
+scherm waarde
+Eee mica ©
+ons dat de machine op zoek is
+achter het merkteken. Dit enkel
+als de fotocel ingeschakeld is.
+(Zie ook "SERVICE SCREEN")
+Dit veld geeft het aantal
+merktekens aan dat de fotocel
+niet gedetecteerd heeft.
+LET OP: De machine stopt pas
+van zodra dat het aantal zakken
+ingesteld in 'Out of register stop’
+overschreden wordt. Deze
+parameter is in te stellen in het
+"SERVICE SCREEN"
+Ditis de gemeten doorvoerlengte
+(= zaklengte) tydens
+printregistratie
+.
+Speed Geeft de ingestelde 0 - 500 zakken per minuut
+| machinesnelheid aan in zakken (afhankelijk van
+per minuut materiaaleigenschappen)
+| 108 5750W High Speed Wicketer
+ws "Wise © Wer ame, Vay bres an —~ A, IW Por [es (Le \ {| \ ontiin
+--- deel2 pagina 21 ---
+5750W High Speed Wicketer
+Hupson ‘SHARP Elektrisch
+Tekst op het ‘| Verklaring Typische Min-Max instelling
+scherm waarde
+Draw length Hier kunnen we de zaklengte 85-390
+instellen in mm. 25.620
+A fhankelijk van het machinetype
+Seal dwel Hier kunnen we de lastijd 5-350 ms, 0-1000 ms
+instellen van de hoofdlasbalk. i
+Geeft de lastijd van de
+hoofdlasbalk in ms aan.
+Recipe item Geeft aan welk opgeslagen menu
+aktief is. Fabrieksinstellingen
+kunnen opgeladen worden via het
+"RECIPE LOAD" scherm
+Geeft de status van de machine
+weer. Vb. homing, wachten, ...
+Deze teller telt het aantal
+gemaakte zakken per pak. De
+teller wordt automatische gereset
+bij elke indexering van de
+stapelaar.
+Met deze toets kunnen we het
+aantal getelde zakken per pak
+ek oa resetten.
+Actual count Met deze toets schakelen we de
+zakteller per pak aan of uit.
+con Schakelt men de counter uit, dan
+zal de stapelaar NIET indexeren.
+Total count Deze teller telt het aantal
+gemaakte zakken.
+Total count Met deze toets kunnen we de
+aa) totale zakteller resetten.
+PP:
+Temperature Hier stellen we de temperatuur
+sealbar Setpoint | van het hoofdlasmes in. Met
+behulp van 't' en '-' kunnen de
+temperatuur per graad verhogen
+of verlagen. Drukken we op het
+veld van de ingestelde
+temperatuur dan kunnen we een
+numerieke waarde ingeven.
+400-420°C
+PE:
+500-540 °C
+109
+Se
+--- deel2 pagina 22 ---
+Elektrisch Hupson-SHARP
+cs een,
+Tekst op het Verklaring Typische Min-Max instelling
+scherm waarde
+Via deze toets kunnen we
+procesparmaters van de
+temperatuurregelaar veranderen
+Hier lezen we de gemeten
+temperatuur af.
+Temperature
+sealbar Temp
+Hier lezen we het uitgestuurde
+vermogen afin % om de
+ingestelde temperatuur te
+Wanneer men op deze toets duwt,
+dan schakelt men de fotocel in of
+uit.
+Als we op deze toets drukken,
+dan zullen de doorvoerrollen
+doorvoeren tot dat de fotocel een
+merkteken gevonden heeft. Dit
+alleen als de fotocel ingeschakeld
+is. Als we dan de machine starten
+en de fotocel ziet enkele keren
+geen merkteken meer, dan zal de
+machine stoppen.
+110 5750W High Speed Wicketer
+--- deel2 pagina 23 ---
+Elektrisch
+ence Sey
+Met deze toets kunnen we de
+fotocellen op de hole punch bank
+in- of uitschakelen. Als deze aan
+staat, zal bij produktie de
+stapelaar de hole punch bank
+volgen zodat de zakken steeds
+kunnen opgevangen worden. Dat
+we de fotocellen kunnen afzetten
+is handig bij de invoer van de
+film, zodat de stapelaar niet
+steeds van de ene kant naar de
+andere kant gaat bewegen.
+Wanneer we op deze toets
+drukken, dan zal de stapelaar een
+pakwissel uitvoeren.
+Actual warnings | In dit venster verschijnen de
+& error foutmelding en waarschuwingen
+Met deze toets kan men de
+foutmelding op het scherm
+resetten. Dit alleen als de fout
+verholpen is. Met behulp van de
+pijltjestoetsen kunnen we de
+eventuele volgende foutmelding
+selecteren.
+Deze toets komt enkel
+tevoorschijn als er een fout
+opgetreden is bij een servo
+controller. Hiermee kunnen we de
+betreffende foutmelding van de
+servo controller oproepen.
+Deze toets geeft ons de toegang
+om naar het "ACTIVE RECIPE
+ITEMS screen #1" te gaan.
+Deze toets geeft ons de toegang
+om naar het "ACTIVE RECIPE
+ITEMS screen #2" te gaan.
+Deze toets geeft ons de toegang
+om naar het "ACTIVE RECIPE
+ITEMS screen #3" te gaan.
+Deze toets geeft ons de toegang
+om naar het "ACTIVE RECIPE
+ITEMS screen #4” te gaan.
+Time based
+PLS
+Degree based
+PLS
+Basic motion
+setup
+Attachment
+motion setup
+5750W High Speed Wicketer
+--- deel2 pagina 24 ---
+Deze toets leidt ons naar het
+"ENABLE RECIPE" scherm. Dit
+scherm laat ons toe om de
+produktieparameters op te slaan.
+Display degrees |Dit scherm toont ons het aantal
+graden van de wicketmolen
+Typische Min-Max instelling
+waarde
+S750W High Speed Wicketer
+, a “| »
+aT eS) wo
+--- deel3 pagina 1 ---
+Hupson-‘SHARP —
+o
+5.2.2 Omschrijvin g "ACTIVE RECIPE ITEMS screen #1"
+Heo ine tias Senton'sy
+Oe ee Peet OO) ee eee ee ee
+hee fi ate.
+Figuur 127 - Scherm "ACTIVE RECIPE ITEMS screen #1"
+In dit scherm kunnen we 8 verschillende Bij elke puls kunnen we telkens een
+pulsen instellen, de pulsen vinden hun 'vervroeging’ en een 'Duur instellen.
+oorsprong bij de vaste puls 'einde doorvoer’
+Tekst op het | Verklaring Typische waarde | Min-Max instelling
+scherm
+Vervroeging Hier stellen we het aantal ms in
+voor het einde van de doorvoer
+dat de desbetreffende uitgang
+aankomt.
+Hier stellen we de duur van de
+Me opener
+Pons 1 Bvb. Stapelponsen
+Pons 3 etic’
+—~geae a id
+BST Autocorrectie
+Statische lader | Dubbel niveau statische lader
+Pneumatisch | (Optie)
+attachment
+(Optie)
+(Optie)
+113
+--- deel3 pagina 2 ---
+neerwaartse
+7 blazers
+S| ACTIVE RECIPE
+Deh emb Ponto EE SR Ie
+a ES ERIN RNA eet SRR DR Hl EELS BER RE Oe
+1 ; fi . fi 2 :
+Pe %, ae Ad I ‘> F a4 ; ~ ,
+atead eee 0) poe 1
+5 ft , ; ]
+Figuur 128 - Scherm "ACTIVE RECIPE ITEMS screen #2"
+Ly
+i
+m In dit scherm stellen we de blazers in. Het De periode van één cyclus is 0° tot 360°, dit is
+Gydstip van opkomen en afvallen wordt eveneens de perode tussen twee
+bekeken to.v. de stand van de vacuumarmen. vacuumarmen.
+ee Tekstophet | Verklaring Typische | Min-Max instelling
+scherm waarde
+Z Neerwaartse _| Blazers op de hoofdlasbalk
+J blazers
+Bovenste Start en stop moment voor de On: 85° - 140°
+bovenste blazers op de lasbalk. Off 300° - 340°
+Middenste Start en stop moment voor de
+neerwaartse middenste blazers op de lasbalk.
+blazers
+Onderste Start en stop moment voor de
+neerwaartse onderste blazers op de lasbalk.
+blazers
+Blaaspijpjes __| Blazers in de groeven van de
+doorvoerwalsen.
+Start en stop moment voor de On: 350° -30° (Hoe sneller de
+blazers in de bovenste
+machine loopt, hoe vroeger
+de start)
+Off: 60° - 240°
+(Hoe langer de lastijd, hoe
+vroeger men moet stoppen)
+doorvoerwals
+5730W High Speed Wicketer
+ct ed os oo
+eer e
+As Ji
+Si gow a UWE ES
+~~ ten’ geet i ——- os i |
+--- deel3 pagina 3 ---
+Hupson-SHARP Elektrisch
+|
+Typische Min-Max instelling
+waarde
+Start en stop moment voor de On: 350° -30° (Hoe sneller de
+blazers in de onderste machine loopt, hoe vroeger
+d
+oorvoerwals de start)
+Off: 100° - 260°
+(Hoe langer de lastijd, hoe
+vroeger men moet stoppen)
+Hier kan men het afpik moment
+instellen. Op het ogenblik dat de
+vacuumarmen de zak loslaten,
+wordt er perslucht in de armen
+geblazen om het loslaten te
+vergemakkelijken.
+5750W High Speed Wicketer 115
+--- deel3 pagina 4 ---
+rr es Ly j j ATEN « . on a > me we ;
+Elektrisch Hupson-SHARP
+5.2.4 Omschrijvin g "ACTIVE RECIPE ITEMS screen #3"
+tubs y D SO SO N- -SE : TARP [ARP ACTIVE RECIPE
+“onverting iio 1TEMS SCREEN #3
+DO .MM.°Y HHIRM:SS
+Figuur 129 - Scherm "ACTIVE RECIPE ITEMS screen #3"
+Tekstophet | Verklaring Typische Min-Max instelling
+scherm waarde
+Set interupt Hier kunnen we het aantal lege
+takten tidens een pakwissel ae
+instellen. van de
+, snelheid.
+Probeer deze
+parameter zo
+laag
+mogelijk te
+houden.
+Hier kunnen we het aantal lege
+takten die de machine nog maakt
+bij het stoppen instellen.
+Position stop
+delay
+Bags tillindex | Hier kunnen we de vertraging van
+_ rey Neon : stapelaar Di) De waard zo klein mogelijk
+pakwissel instellen. houden, ervoor zorgen dat de
+laatste zak nog op de pinnen ligt.
+Bags tillrear | Hier kunnen we het aantal zakken
+stack lin het nieuwe pak instellen
+waarna de achterste stapelpoort
+slut.
+De filmdoorvoer start als ic
+lasbalk het ingestelde aantal mm
+Draw start
+geopend is. (begin doorvoer)
+Draw stop De filmdoorvoer stopt als de
+lasbalk het ingestelde aantal mm
+geopend is. (einde doorvoer)
+116
+:
+6-12
+Waarde zo klein mogelijk
+proberen te houden.
+4-8
+Waarde zo klein mogelijk
+proberen te houden.
+MEM es Ree ta) wees CNS ely! [wks bio ea ccs NSCOR ee
+44 +2 4H ro 1
+| ~#VY.| Y' | att _| hee oe ee
+--- deel3 pagina 5 ---
+Hupson-SHARP Elektrisch
+ee
+Tekst op het Le eee Typische Min-Max instelling
+scherm ini er Ves
+Pick Off De zak wordt weggenomen als de | 4 2-6 voor PE
+lasbalk het ingestelde aantal mm 0-2 voor PP
+geopend is. We kunnen deze
+waarde ook negatief maken,
+d.w.z. dat we zak reeds beginnen
+op te pikken als de lasbalk nog
+gesloten is (ms).
+5750W High Speed Wicketer 117
+si Rinwva” ve
+i aa
+--- deel3 pagina 6 ---
+‘eh “ES NS Se SET ee | Ma i = [ms PENS. A a Wa ee ve white Oo
+Elektrisch Hupson-SHARP
+5.2.5 Omschrijving "ACTIVE RECIPE ITEMS screen #4"
+Tovoray etomet@_itene ‘sense oe
+OO m4. VY Mire SS
+Schakelt het servo attachment
+(voorlasapparaat, vierkante of
+ronde bodem lasser) aan of uit.
+Na het aan of uitzetten van het
+Tekst op het
+scherm
+attachment is het noodzakelijk
+Attachment
+ON/OFF
+om de PLC te herstarten.
+Attachment rise | Als referentiepunt gebruiken we
+de beginfase van de stopcyclus
+van de film. De lasbalken van het
+servo attachment moeten nog het
+hier ingestelde aantal mm
+afleggen voordat deze gesloten
+Zijn.
+Attachment Geeft de lastijd in ms aan van het
+dwell servo attachment
+(voorlasapparaat, vierkante of
+ronde bodem lasser)
+118 5750W High Speed Wicketer
+WY | 12 i) a ON NW aa ee eee
+--- deel3 pagina 7 ---
+Semon Stans Elektrisch
+5.2.6 Omschrijvin g scherm "ENABLE RECIPE"
+DO .M4.vY BHIMM:SS
+GNABLE RECIPE
+Figuur 131 - Scherm "ENABLE RECIPE"
+Via dit scherm kunnen we de opgeslagen menu's activeren. In totaal kunnen er 100 (0-99) menu's
+opgeslagen worden.
+Tekstop het | Verklaring Typische Min-Max instelling
+scherm waarde
+Via deze toetsen kunnen we een
+bepaald opgeslagen menu
+selecteren.
+Via deze toets gaan we het
+selecteerde opgeslagen menu
+openen.
+Indien er meer dan 10 menu's zijn
+opgeslagen kunnen we met
+behulp van deze toets naar de
+volgende 10 menu's scrollen
+Door deze toets te activeren
+zullen alle parameters
+overschreven worden door de
+fabrieksinstellingen. De
+parameters opgeslagen in de
+menu's blijven bewaard.
+Recipe name _| Dit veld geeft de naam van het
+geselecteerde menu weer.
+Status Geeft de status van de actie weer.
+Vb. menu overschreven
+5750W High Speed Wicketer 119
+--- deel3 pagina 8 ---
+Elektrisch
+Tekst op het
+scherm
+120
+Verklaring
+Vooraleer we een menu kunnen
+Typische
+waarde
+Min-Max instelling
+opslaan, moeten we dit menu een
+naam geven "RECIPE NAME".
+Drukken we nu op (el en vullen
+het paswoord in, dan komen we
+terecht in het scherm "SAVE-
+DELETE RECIPE".
+LET OP: Selecteer een lege
+locatie met behulp van de pijltjes
+voor het menu dat men wenst op
+te slaan, anders wordt er een
+vorig menu overschreven.
+3750W High Speed Wicketer
+|) ae QTTh ( @ we
+‘OF A’ |) bla
+~All. wv
+wih
+TWAT ATS 1 RS
+--- deel3 pagina 9 ---
+= ST ee, oh Naa PS aa | i cae , ios eed - Re 7 i erraes et ai al
+Hupson-SHARP Elektrisch
+SE
+> —$—<—
+5.2.7 Omschrijvin g scherm "DISPLAY DEGREES"
+eg DISPLAY DEGREES
+0D .MM.7Y HHIMMISS
+Figuur 132 - Scherm "DISPLAY DEGREES"
+Tekstop het | Verklaring Typische Min-Max instelling
+scherm waarde
+Degrees of Dit scherm toont de positie van
+de vacuumarmen gedurende een
+cyclus.
+De periode van één cyclus is 0°
+tot 360° (= periode tussen twee
+vacuumarmen)
+cycle
+5750W High Speed Wicketer 121
+|. Foie ASS ONE ee a Cee ee oie Sa
+i] erie Bake!) ‘rons ;
+i Pee PIL ee
+Ce FZ he
+GF Geect 2 2IN Te BO 4s eet
+rt sha PT 0 1 ae aaa eT ee VO ae as
+~ / Bak
+1)
+ih AN 4A wrt U1!
+ith |
+--- deel3 pagina 10 ---
+EE EE
+- —.. ae; Ts“ig | » \ wl > ive j j + 7 ir . ad a ati ‘
+ridaas Hupson-SHARP
+5.2.8 Omschrijving scherm "SAVE - DELETE RECIPE"
+eee nae SAVE-DELETE RECIPE
+-_— ———
+00. .¢¥ HHIMM:SS
+ms bas _Y ; .
+se " i {
+P| : . cp tated bon rep ented teed oA : 4
+, 4 68S ataeoeres 1 rad (oe : santa ’
+4 Ta ;Aanet : yas o _ RAF
+A. ET Tt, Ast mame ;
+ty TSS C at : ve {
+. es a -— hed %y ix ¢
+atonke S, “ ; -
+4 pete td Ae oocyte A, heap 4am —
+bee 2 ey ay
+25 wre 4 Maes eethseins a
+ia aye —
+i aca : ee oni wen tnAdet :
+PP Ty ‘ ee ie é ; a : \ '
+v re er ed afte f
+en eT > 7
+es i r
+J
+7
+mast
+deter tert tontott
+— eye Ad ALI Be neo rpyyas J ~ :
+Germ se of . ‘oa ry ; . :
+0) ABEL OOCESI EY Deed he = Las f / ‘
+necive ela TITTALI LL aL
+necire MAME ALG Cate : gohari
+OTATUG Ae Ob Cetetel ten
+le
+Figuur 133 - Scherm " SAVE - DELETE RECIPE "
+Na het invullen van het paswoord komen we in opslaan in menu's. In totaal kunnen er 100 (0-
+dit scherm terecht waar we de ingestelde 99) menu's opgeslagen worden.
+parameters voor een bepaald produkt kunnen
+Tekst op het Verklaring Typische
+scherm waarde
+Recipe name In dit veld geven we de naam in
+van het nieuwe op te slagen
+menu.
+Min-Max instelling
+Via deze toetsen kunnen we een
+locatie selecteren om een nieuw
+menu op te slaan of een vorig
+menu te overschrijven.
+Indien er meer dan 10 menu's zijn
+opgeslagen kunnen we met
+behulp van deze toets naar de
+volgende 10 menu's scrollen
+Met deze toets kunnen we naar de
+vorige 10 menu's scrollen
+Geeft de status van de actie weer.
+Vb. menu opgeslagen
+LET OP: Vooraleer we een menu
+kunnen opslaan, moeten we dit
+menu een naam geven "RECIPE
+NAME" en een locatie selecteren.
+Selecteer een lege locatie met
+behulp van de pijltjes voor het
+menu dat men wenst op te slaan,
+anders wordt er een vorig menu
+overschreven. Drukken we nu op
+fl dan worden de huidige
+parameters opgeslagen.
+eteual.,
+122 5750W High Speed Wicketer
+--- deel3 pagina 11 ---
+SL SR . GNA
+5750W High Speed Wicketer
+Tekst op het Verklaring
+scherm
+Elektrisch
+Typische Min-Max instelling
+waarde
+123
+=. eee SS
+--- deel3 pagina 12 ---
+Elektrisch
+H S
+DDSON- SHARE,
+5.2.9 Omschrijvin g scherm "TEMPERATURE II"
+Hupson-S
+0D... VY Mile SS
+FON SHARP |
+inverting Equipment @ | TEMPERATURE 11
+— meee
+—@ ew ee sO oe + Or e+ 8 8
+Figuur 134 - Scherm "TEMPERATURE II”
+Dit scherm geeft een overzicht van de
+verschillende temperatuurregelaars weer. Per
+regelaar zijn de belangrijkste parameters
+Tekst op het
+scherm
+Verklaring
+sealbar Setpoint | van het hoofdlasmes in. Met
+behulp van 't’ en '-' kunnen de
+temperatuur per graad verhogen
+of verlagen. Drukken we op het
+veld van de ingestelde
+temperatuur dan kunnen we een
+numerieke waarde ingeven.
+Via deze toets kunnen we
+procesparmaters van de
+temperatuurregelaar veranderen
+Hier lezen we de gemeten
+Temperature
+temperatuur af.
+sealbar Temp
+[aC]
+Temperature
+sealbar Output
+[%]
+Hier lezen we het uitgestuurde
+vermogen afin % om de
+ingestelde temperatuur te
+bereiken.
+Hier lezen we de opgenomen
+sealbar Current |stroom af.
+124
+zichtbaar gemaakt. Procesparameters kunnen
+worden aangepast door op “ te drukken.
+Nota: Procesparamaters mogen enkel door een
+gekwalificeerd technicus aangepast worden!!!
+Min-Max instelling
+ON-OFF
+PE:
+400-420°C
+PE:
+500-540 °C
+3750W High Speed Wicketer
+L icy
+ET)
+te
+a
+ih]
+Nit wi
+Ls oo I
+TT Wa
+$f
+e
+¥
+7
+eo ae ee eat cle eet Ae
+LALA
+- =
+Lie
+ae
+— l
+IZ | 1
+—
+“
+Were.
+Ye
+——
+wn |
+Lae"
+--- deel3 pagina 13 ---
+Pi oe -=4 — ai Bi.” Gi et
+semen Sean Elektrisch
+5750W High Speed Wicketer 12
+5
+--- deel3 pagina 14 ---
+Elektrisch
+5.2.10 Omschrijvin g scherm "BST"
+verting a
+est
+Figuur 135 - Scherm "BST"
+Dit scherm geeft een overzicht van de BST-
+units van de afwikkelaar en de autocorrectie.
+Dit geeft de mogelijkheid aan de operator om
+vanop het bedieningspaneel de toestand van de
+BST-units te bekijken en eventueel aan te
+126
+00 .4M.YY HHIMGISS
+passen. Voor een nadere beschrijving
+betreffende de gebruikte symbolen, raadpleeg
+het hoofdstuk van de afwikkelstand en/of
+autocorrectie.
+5750W High Speed Wicketer
+Ber PO WSS, Seem creer
+a. “ee
+--- deel3 pagina 15 ---
+hy Elektrisch
+HUDSON SHARE. Smering & onderhoud
+HOOFDSTUK 6 - PREVENTIEF
+ONDERHOUD
+SECTIE 6.1 DAGELIJKS PREVENTIEF ONDERHOUD
+1500 V- BOARD
+Figuur 137 — Dagelijks preventief onderhoud
+(LLL LLM
+4 ¢
+Y
+MoD WAARSCHUWING Ni xf
+ZET DE MACHINE SPANNINGSLOOS EN VERGRENDEL DE
+HOOFDSCHAKELAAR ALVORENS TE STARTEN MET ONDERHOUD
+AAN DE MACHINE. WERKEN ONDER SPANNING KAN LEIDEN TOT
+ERNSTIGE BRANDWONDEN OF ZELFS DOODSLAG TOT GEVOLG.
+WEES VOORZICHTIG MET COMPONENTEN DIE NOG HEET
+KUNNEN ZIJN NADAT DE MACHINE SPANNINGSLOOS IS GEZET.
+~
+MARAT
+AAA
+EEN OPERATOR ZOU DE VOLGENDE PUNTEN MOETEN CONTROLEREN:
+4. Kontroleer of er geen film tussen
+1. Reinig de lens van de fotocel indien nodig.
+tandwielen en/of ketting zit.
+2. Verwijder alle vuil of stof op de machine.
+3. Reinig de vloer rond en in de machine per
+shift.
+5750W High Speed Wicketer 131
+VB Ge, Shee YS Be og an NL i PKS Ti : x
+W a \s “VT i's -2T § {
+~~ Le” F
+--- deel3 pagina 18 ---
+ree i OO ER
+Smering & onderhoud
+Hupson-SHARP
+SECTIE 6.2 WEKELIJKS PREVENTIEF ONDERHOUD
+130 ¥ BOARD
+Figuur 138 — Wekelijks preventief onderhoud
+~
+AAWELULAARAANEOEVASAAARRA
+a
+Sess ISG:
+SIIIIS SIELLLLLLLAAASL LALA AAAAAAAAASLLLELMAAANLADALADEAS DAS D DDD DED &
+oP WAARSCHUWING Ni xf
+ZET DE MACHINE SPANNINGSLOOS EN VERGRENDEL DE
+HOOFDSCHAKELAAR ALVORENS TE STARTEN MET ONDERHOUD
+AAN DE MACHINE. WERKEN ONDER SPANNING KAN LEIDEN TOT
+ERNSTIGE BRANDWONDEN OF ZELFS DOODSLAG TOT GEVOLG.
+WEES VOORZICHTIG MET COMPONENTEN DIE NOG HEET
+KUNNEN ZIJN NADAT DE MACHINE SPANNINGSLOOS IS GEZET.
+TIMEIILIIINADEIEASI NIA ALL ASIN DAI ET AAS IL AEA IIAIIA IIE IIAID DG
+AAA AAAAARNRAAAAAAANS
+EEN OPERATOR ZOU DE VOLGENDE PUNTEN MOETEN CONTROLEREN:
+L:
+vas
+3:
+132
+Reinig doorvoerrollen
+Reinig rubberen invoerrollen
+Controleer de kwaliteit van de Teflon rond
+de lasrol en de verwarmingsplaten van de
+servo attachments.
+Kontoleer de kwaliteit van de reflecterende
+plakband op de eenheid van de fotocel.
+Kontroleer of de tandwielen van de
+doorvoerrollen zuiver zijn.
+. : COPS SW) See
+6.
+10.
+ll.
+Kontroleer de ionisatiestaven op stof,
+oxidatie en plastiekdeeltjes.
+Kontoleer de positie van de fotocel.
+Kontoleer de afvalzak van het
+afvalafzuigsysteem.
+Kontroleer de riempjes van de aflegtafel op
+slitage.
+Kontroleer de
+vacuumarmen.
+vacuum op de
+Smeer de tandwielen van de doorvoerrollen.
+5750W High Speed Wicketer
+a a mena, ————$ ———
+‘ ’ \\ ' ‘ \
+--- deel3 pagina 19 ---
+ra aad Smering & onderhoud
+EEN TECHNICIEN ZOU DE VOLGENDE PUNTEN MOETEN CONTROLEREN:
+| 12. Kontroleer de speling aan de excentriek van
+a de lasmesaandrijving.
+13. Kontroleer de scherpte van de stapelgaten
+| | ponsen.
+Speed Wicketer 133
+--- deel3 pagina 20 ---
+Smering & onderhoud Hupson-SHARP

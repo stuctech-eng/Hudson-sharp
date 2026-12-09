@@ -1,0 +1,1135 @@
+KENNISDOCUMENTEN HUDSON SHARP 5750W (door de eigenaar aangeleverd; Henk-gesprekken en notities)
+
+Betrouwbaarheid per document:
+- DOCUMENT 1 en 2: samenvattingen van machinekennis, receptgegevens en werkregels. Redelijk betrouwbaar; het zijn wel samenvattingen, waarden die als hypothese zijn gemarkeerd blijven hypothese.
+- DOCUMENT 3: werkwijze voor het slimme receptenboek. Principes (nooit theorie als bewezen presenteren, per ronde een kleine stap, resultaat vastleggen) gelden ook in het Lab.
+- DOCUMENT 4: antwoord van een andere AI op basis van een schermfoto plus eigen notities van de eigenaar. De standaardwaarden voor een 280x530x0,035 LDPE zak zijn bruikbaar als vergelijkingspunt. De breedte-tabel is een SCHATTING (niet bewezen). Let op: de volgorde en drukverhoudingen daarin zijn niet getoetst.
+
+===== DOCUMENT 1: centraal machine- en receptenoverzicht =====
+Hudson Sharp — centraal machine- en receptenoverzicht
+
+Hier bundel ik de beschikbare informatie over de Hudson Sharp, de machine-instellingen, de luchtverdeling over de 360°-cyclus, de bekende folie- en zakrecepten en de storingen die we hebben besproken. Ik maak onderscheid tussen vastgelegde machinegegevens, praktijkervaring en punten die nog niet technisch bevestigd zijn.
+
+1. Machinegegevens
+
+Hudson Sharp 5750W
+
+Servo-aangedreven zakkenmachine
+
+* Product: boterhamzakken.
+* Uitvoering: molenwiek (wicketer).
+* Proces: folieaanvoer, zakvorming, luchtgeleiding en overdracht naar de molenwiek.
+* Besturing: servo-aangedreven, met instellingen voor snelheid, beweging en luchtmomenten.
+
+Er is in eerdere informatie ook een Hudson-Sharp 4750W High Speed Wicketer genoemd. De bijbehorende gegevens over de trekrollen en folietoevoer behandel ik daarom apart; ik neem niet aan dat de instellingen van de 4750W zonder meer gelden voor de 5750W.
+
+2. Snelheid en tijdsberekening
+
+De eerder vastgelegde referentie voor de 5750W is:
+
+Parameter	Waarde
+Cyclussnelheid	250 ZPM
+Eén volledige cyclus	360°
+Tijd per cyclus	240 ms
+Tijd per graad	circa 0,667 ms
+
+ZPM staat hier voor zakken per minuut.
+
+De berekening is:
+
+t_{\text{cyclus}}=\frac{60.000}{\text{ZPM}}t_{\text{hoek}}=\frac{t_{\text{cyclus}}}{360}
+
+Daarmee kun je een blower- of pijpvenster omrekenen naar milliseconden. Bij 250 ZPM duurt een venster van 190° bijvoorbeeld ongeveer 127 ms.
+
+Snelheid	Tijd per cyclus	Tijd per graad
+210 ZPM	285,7 ms	0,794 ms
+220 ZPM	272,7 ms	0,758 ms
+250 ZPM	240,0 ms	0,667 ms
+
+Dit zijn rekenkundige waarden, geen metingen van de fysieke luchtstroom. De daadwerkelijke respons van een klep, slang en blazer kan hiervan afwijken.
+
+3. De vier luchtkanalen en Uitgang 6
+
+De luchtinstellingen vormen samen één luchtprofiel binnen de 360°-cyclus. Het gaat dus niet alleen om hoeveel lucht er wordt gegeven, maar vooral om wanneer de lucht actief is ten opzichte van de folie en de machinebeweging.
+
+Kanaal	Functie volgens de praktijknotities
+Onderste blaaspijp	Beïnvloedt de onderfolie.
+Bovenste blaaspijp	Scheidt en begeleidt de bovenste folielagen.
+Onderste blazer	Stabiliseert de folie en de beweging aan de onderzijde.
+Bovenste blazer	Beïnvloedt vlakheid, beweging en omkrullen van de folie.
+Uitgang 6	Beïnvloedt de laatste luchtgeleiding en overdracht naar de molenwiek.
+
+Vastgelegde timingregels
+
+Onderste blaaspijp vóór de bovenste blaaspijp
+
+De onderste pijp hoort volgens de vastgelegde regel 10–20° eerder te beginnen.
+
+Bovenste blazer
+
+Beginhoek minimaal 110°; de actieve periode mag niet samenvallen met de fase van de blaaspijpen.
+
+Uitgang 6
+
+De actieve periode ligt na de blaaspijpen; als richtlijn is 65–80° vastgelegd.
+
+Deze regels zijn eerder als machinegebonden werkregels vastgelegd. De exacte start- en eindhoeken van alle kanalen moeten uit de actuele machine-instellingen of het recept worden overgenomen; die volledige tabel is niet beschikbaar in mijn huidige gegevens.
+
+Belangrijk uitgangspunt: de timing van de blaaspijpen is volgens de praktijknotities bepalender dan alleen de blaaskracht. De blaaspijpen zijn ingeschat als verantwoordelijk voor ongeveer 80% van het gedrag. Dat is een praktijkinschatting, geen gemeten technisch percentage.
+
+4. Foliedikte en timingcategorieën
+
+De vastgelegde indeling voor de luchtprofielen is:
+
+Foliedikte	Categorie
+Tot en met 0,020 mm	Dun
+0,021–0,030 mm	Middel
+Meer dan 0,030 mm	Dik
+
+De categorie geeft aan welk timingprofiel als uitgangspunt moet worden gebruikt. De indeling schrijft op zichzelf geen specifieke druk, temperatuur of kracht voor.
+
+5. Bekende machine- en productieproblemen
+
+Koude omstandigheden en sealbarvervuiling
+
+Er is een terugkerend aandachtspunt vastgelegd:
+
+* Bij koude omstandigheden ontstaat er eerder residu op de sealbar.
+* Dat residu kan bijdragen aan vastkleven of blijven hangen van de folie.
+* De 5750W heeft volgens documentatie van de fabrikant een programmeerbaar reinigingssysteem voor de sealbar dat vuil van de roestvaststalen sealbar helpt verwijderen.
+
+Bij een storing waarbij zakken aan de sealbar blijven hangen, is het zinvol om de vervuiling en de werking van het reinigingssysteem mee te nemen in de diagnose. De beschikbare gegevens bewijzen niet dat koude omstandigheden de enige oorzaak zijn.
+
+Foliegedrag en overdracht
+
+Bij een afwijkend zakgedrag moeten de volgende gebieden uit elkaar worden gehouden:
+
+* Foliegeleiding en stabiliteit.
+* Scheiding van de folielagen door de blaaspijpen.
+* Het moment waarop de folie wordt vrijgegeven.
+* De overdracht naar de molenwiek.
+* De mechanische beweging van de aanvoer en de trekrollen.
+
+Verander niet automatisch meerdere luchtvensters tegelijk. Anders wordt het lastig om vast te stellen welke aanpassing het effect veroorzaakte.
+
+6. Vastgelegde productie­recepten
+
+Dit zijn de recepten die in de beschikbare gegevens concreet zijn teruggevonden. Het zijn geregistreerde uitgangspunten, geen garantie dat ze voor elke foliepartij of machineconditie optimaal zijn.
+
+Recept A — 27 × 38 cm
+
+Folie
+
+0,030 mm
+
+Zakformaat
+
+27 × 38 cm
+
+De bijbehorende ZPM-, temperatuur- en timingwaarden zijn niet volledig beschikbaar.
+
+Recept B — 34,7 × 44 cm
+
+Folie 0,028 mm
+
+Snelheid
+
+220 ZPM
+
+Sealbar
+
+545 °C
+
+Vermelde tijd
+
+17 ms
+
+De betekenis van de instelling van 17 ms is niet nader bevestigd; deze is daarom niet automatisch gelijkgesteld aan de volledige sealtijd.
+
+Recept C — 34,7 × 44 cm
+
+Folie 0,015 mm
+
+Snelheid
+
+210 ZPM
+
+Sealbar
+
+555 °C
+
+Vermelde tijd
+
+16 ms
+
+Bovenste blazer
+
+90–300°
+
+Het blowerbereik bedraagt 210° van de 360°-cyclus, oftewel circa 167 ms bij 210 ZPM.
+
+Recept D — Beirut’s Bakery
+
+Folie 0,026 mm
+
+Zakformaat
+
+34 × 44 cm
+
+Snelheid
+
+220 ZPM
+
+Vermelde parameter
+
+273 ms
+
+De betekenis van deze waarde moet nog aan het oorspronkelijke recept of scherm worden gekoppeld.
+
+Recepten vergelijken
+
+Recept	Dikte	Snelheid	Temperatuur	Extra timing
+27 × 38	0,030 mm	Niet bekend	Niet bekend	Niet bekend
+34,7 × 44	0,028 mm	220 ZPM	545 °C	17 ms
+34,7 × 44	0,015 mm	210 ZPM	555 °C	16 ms; bovenblazer 90–300°
+Beirut’s Bakery 34 × 44	0,026 mm	220 ZPM	Niet bekend	273 ms, betekenis te verifiëren
+
+De recepten bevatten verschillende folie­dikten en snelheden. De hogere temperatuur bij het dunnere folie­recept mag niet worden geïnterpreteerd als een algemene regel dat dunnere folie altijd een hogere temperatuur vereist.
+
+7. Afzonderlijke informatie over de Hudson-Sharp 4750W
+
+In de eerdere gesprekken is ook een 4750W beschreven. Deze gegevens zijn relevant voor de bredere machinehistorie, maar moeten niet ongemerkt bij de 5750W-recepten worden gevoegd.
+
+Parameter	Vastgelegde informatie
+Machine	Hudson-Sharp 4750W High Speed Wicketer
+Start zak	20 mm
+Stop zak	5 mm
+Afrem zak	1 mm
+Aux trekrol	−0,5% in een besproken voorbeeld
+Betekenis van 0%	Nominale correctie
+Richting van positieve/negatieve correctie	Nog niet fysiek bevestigd
+
+De waarden Start zak, Stop zak en Afrem zak zijn in de eerdere analyse als bewegingsparameters in millimeters behandeld. Ze zijn iets anders dan de procentuele correctie van de Aux trekrol. De precieze werking van die correctie moet aan de hand van de machinebesturing worden vastgesteld.
+
+8. De machine-instellingen-app
+
+Er is ook een eigen Hudson Sharp-app vastgelegd:
+
+* Versie: 2.7.8 in de informatie van 20 augustus 2026.
+* Opzet: één HTML-bestand.
+* Opslag: Firebase Realtime Database, regio Europe-West1.
+* Publicatie: GitHub Pages.
+* Updates: via version.json.
+* De app bevat instellingen voor Bovenste/Onderste Blazer, Bovenste/Onderste Blaaspijp en Uitgang 6, met hoekbereiken gekoppeld aan foliedikte.
+
+Dit is een historische registratie van de app, geen bevestiging dat deze codes of de huidige app-versie nog actief zijn. De volledige opgeslagen timingtabellen zijn niet beschikbaar in de informatie die ik nu kan terughalen.
+
+9. Aanvullende technische referentie
+
+Een externe machinevermelding beschrijft een 5750W uit 2007 met een maximale cyclussnelheid tot 500 cycli per minuut en een servo-aandrijving. Een andere vermelding van een 5750W uit 2009 noemt maximaal 450 cycli per minuut. Dat zijn gegevens van verschillende machine-exemplaren en configuraties; ze bewijzen niet de maximumsnelheid van jouw specifieke machine.
+
+De bekende referentie van 250 ZPM uit de eigen machinegegevens blijft daarom leidend voor de tijdsberekeningen hierboven.
+
+10. Wat nog ontbreekt voor een volledig technisch dossier
+
+Om dit overzicht om te zetten in een compleet, betrouwbaar machinehandboek, ontbreken vooral:
+
+* De volledige actuele hoekentabel van alle vijf luchtkanalen.
+* De precieze betekenis van de parameters 17 ms, 16 ms en 273 ms.
+* De actuele receptgegevens voor de verschillende folieformaten.
+* De exacte standaardwaarden voor Start zak, Stop zak en Afrem zak op de 5750W.
+* De fysieke bevestiging van de richting van de Aux trekrolcorrectie, indien deze functie op de betreffende machine aanwezig is.
+* De actuele sealbarinstellingen en eventuele reinigingsparameters bij koude omstandigheden.
+
+Mijn advies: gebruik dit overzicht als centraal naslagdocument, maar wijzig geen machine-instellingen uitsluitend op basis van ontbrekende of afgeleide waarden. De bestaande recepten en bevestigde schermwaarden moeten de bron blijven voor daadwerkelijke productie-instellingen.
+
+===== DOCUMENT 2: gebundelde machinekennis en instellingen (KPP 0,020 mm komt hierin voor) =====
+Hudson Sharp 5750W — gebundelde machinekennis en instellingen
+
+Dit document brengt de bekende machinegegevens, foliekennis, doorvoerinstellingen, blazers, recepten en de geplande AI-assistent Henk samen. Ik maak daarbij onderscheid tussen wat bekend is, wat uit praktijkgegevens komt en wat nog op de machine moet worden gecontroleerd. Zo voorkomen we dat een theoretische instelling per ongeluk als bewezen standaard wordt gebruikt.
+
+1. Machine en productie
+
+Hudson Sharp 5750W
+
+* Type: wicketmachine voor het maken en stapelen van zakken.
+* Toepassing: onder meer broodzakken.
+* Aandrijving: servo-gestuurde folieaanvoer.
+* De sealbalk maakt de seal; luchtkanalen helpen de zak tijdens de productie te geleiden en vlak te houden.
+* De machine ondersteunt verschillende folietypen, waaronder LDPE en CPP, afhankelijk van de uitvoering.
+
+Bekende productiecase: Beirut’s Bakery
+
+Parameter	Waarde
+Zakformaat	34 × 44 cm
+Folie	LDPE
+Dikte	0,026 mm (26 micron)
+Productiesnelheid	220 zakken/min
+Cyclustijd	circa 273 ms
+Operator	Dirk
+
+Bij 220 zakken per minuut duurt één machinecyclus ongeveer ms. Als een timingwaarde in graden de volledige cyclus van 360° beslaat, komt 1° overeen met ongeveer 0,758 ms.
+
+Dat is een omrekening van de cyclus, geen garantie dat ieder onderdeel exact op die manier wordt aangestuurd.
+
+2. KPP-folie van 0,020 mm: lastemperatuur
+
+Je hebt aangegeven dat je KPP-folie van 0,020 mm (20 micron) gebruikt en wilt weten welke lastemperatuur aanbevolen is.
+
+Hier ontbreekt nog één cruciaal gegeven: de exacte materiaalsoort en productspecificatie. CPP is een bekende variant van polypropyleenfolie; KPP alleen is voor mij onvoldoende om de samenstelling of seal-eigenschappen met zekerheid vast te stellen. De 5750W kan afhankelijk van de uitvoering verschillende materialen verwerken, maar dat levert geen universele temperatuur op.
+
+Wat we wél weten:
+
+* De temperatuur moet passen bij de folie, de sealbalk en de productiesnelheid.
+* Je hebt eerder aangegeven dat er bij een te lage temperatuur juist residu bij de sealbalk ontstaat.
+* Een temperatuur die voor LDPE werkt, is niet automatisch geschikt voor KPP/CPP.
+
+Wat nog niet vaststaat: een betrouwbare fabrieksaanbeveling voor KPP van 20 micron op jouw machine. Ik geef daarom geen verzonnen standaardtemperatuur.
+
+Praktisch: noteer de huidige temperatuur, houd de snelheid en overige instellingen gelijk en wijzig alleen de temperatuur in kleine stappen volgens de geldende machine- en folievoorschriften. Beoordeel zowel de sealsterkte als het residu. De temperatuurweergave en de daadwerkelijke temperatuur van de sealbalk kunnen bovendien verschillen.
+
+3. Start doorvoer en stop doorvoer
+
+Deze twee parameters staan in de receptgegevens van de app als millimeterwaarden:
+
+* start_doorvoer
+* stop_doorvoer
+
+De exacte betekenis van de waarden en de richting waarin ze werken, is nog niet bevestigd aan de hand van het bedieningsscherm of de machinehandleiding.
+
+Wijziging	Wat we verantwoord kunnen zeggen
+Start doorvoer korter maken	Het effect hangt af van de definitie en schaalrichting van deze parameter.
+Start doorvoer langer maken	Hetzelfde: niet aannemen dat de folie daardoor automatisch eerder of later beweegt.
+Stop doorvoer wijzigen	Kan de aanvoerbeweging beïnvloeden, maar de precieze werking moet worden vastgesteld.
+
+De machine gebruikt een aangestuurde folieaanvoer en een dancerregeling om de foliebeweging te beheersen. Dat algemene werkingsprincipe is beschreven voor de 5750W, maar verklaart niet zelfstandig de specifieke getallen op jouw scherm.
+
+Eerder genoemde waarden: start doorvoer 20 mm, stop doorvoer 4 mm en afneempunt 3 mm. Dit zijn door jou besproken instellingen, geen bewezen fabrieksinstellingen.
+
+Let ook op het verschil tussen:
+
+* Start/stop doorvoer: millimeterwaarden.
+* Afneempositie (afneem_mm): positie in millimeters.
+* Afneemmoment (afneem_moment): een afzonderlijke waarde in graden.
+
+Verander deze parameters niet tegelijk als je wilt vaststellen welke wijziging effect heeft. De eerste stap is de betekenis van de velden op jouw bedieningsscherm bevestigen.
+
+4. De vijf luchtkanalen
+
+De app onderscheidt vijf kanalen:
+
+Interne sleutel	Naam in de app
+upper	Bovenste Blazer
+lower	Onderste Blazer
+upper_pipe	Bovenste Blaaspijp
+lower_pipe	Onderste Blaaspijp
+out6	Uitgang 6
+
+De aan- en uitmomenten worden als hoeken in een cyclus van 360° opgeslagen. Bijvoorbeeld: lower_pipe: [20, 210] betekent in de app een aanmoment van 20° en een uitmoment van 210°.
+
+De precieze fysieke werking van ieder kanaal en de optimale onderlinge volgorde moeten worden bevestigd met de machine en operatorervaring. De namen alleen bewijzen niet hoeveel lucht een kanaal levert, welke druk het heeft of welke timing altijd het beste is.
+
+Huidige theoretische timingtabel in de app
+
+Deze tabel is een interne richtlijn, geen door Hudson Sharp bevestigde fabriekstabel.
+
+Folieklasse	Onderste blazer	Bovenste blazer	Onderste blaaspijp	Bovenste blaaspijp	Uitgang 6
+Dun: ≤ 0,020 mm	50–270°	110–300°	27–220°	30–200°	60–250°
+Middel: 0,021–0,030 mm	60–280°	110–300°	20–210°	30–190°	80–300°
+Dik: > 0,030 mm	50–270°	90–300°	27–220°	30–200°	135–358°
+
+De waarden zijn een startpunt voor onderzoek. Ze mogen niet als bewezen optimale instellingen worden gepresenteerd voordat ze op de betreffende folie en zak zijn getest.
+
+Voor KPP van 0,020 mm valt de dikte volgens deze tabel in de categorie dun. Dat bepaalt alleen welke theoretische rij de app kiest; het bewijst niet dat de timing geschikt is voor die specifieke foliesamenstelling.
+
+5. Recepten en praktijkwaarden
+
+De app hoort een duidelijk onderscheid te maken tussen de volgende statussen:
+
+Status	Betekenis
+THEORETISCH	Voorgestelde instelling; nog niet in productie getest.
+GETEST	In productie geprobeerd, maar nog niet beoordeeld als goedgekeurd.
+AANGEPAST	Na een productietest gewijzigd.
+GOEDGEKEURD	Operator heeft bevestigd dat het resultaat goed is.
+BEWEZEN	Definitieve referentie die als betrouwbare praktijkinstelling geldt.
+
+Belangrijke regel: de app mag een recept nooit automatisch promoveren naar GOEDGEKEURD of BEWEZEN. Dat besluit blijft bij de operator.
+
+Bekende receptvoorbeelden
+
+In de eerder besproken gegevens kwamen onder meer deze recepten voor:
+
+* 34,7 × 44 cm, LDPE, 0,015 mm.
+* 34,7 × 44 cm, LDPE, 0,028 mm.
+* 35 × 44 cm, LDPE, 0,028 mm.
+* 20 × 30 cm, 0,040 mm.
+* 27 × 31,5 cm, 0,023 mm.
+* 34 × 44 cm, LDPE, 0,026 mm, Beirut’s Bakery, 220 zakken/min.
+
+Er zijn ook eerder genoteerde luchtinstellingen besproken:
+
+Genoteerde datum	Snelheid	Onderste blazer	Bovenste blazer	Onderste pijp	Bovenste pijp	Uitgang 6
+17-11-2025	215 ZPM	50–270°	90–330°	27–220°	30–200°	150–38°
+19-02-2026	210 ZPM	50–270°	140–280°	20–200°	20–180°	60–250°
+
+Dit zijn eerder in het gesprek overgenomen waarden. Controleer ze tegen de originele receptfoto’s of Firebase-data voordat ze als betrouwbare referenties worden gebruikt. De uitgang-6-waarde 150–38° lijkt over de 360°-grens heen te lopen; controleer hoe de machine dat bereik interpreteert.
+
+Hoe de app de beste instelling moet kiezen
+
+* Zoek eerst een recept met hetzelfde materiaal en vergelijkbare afmetingen en dikte.
+* Geef een BEWEZEN recept meer gewicht dan een theoretische schatting.
+* Gebruik GOEDGEKEURD recepten als bruikbare praktijkreferenties.
+* Gebruik GETEST en AANGEPAST als leerinformatie, niet automatisch als optimale instellingen.
+* Toon duidelijk welke waarden uit praktijkdata komen en welke uit een theoretische tabel.
+
+De app gebruikt momenteel voor het onderdeel Werkelijk het gemiddelde van opties uit goedgekeurde en bewezen recepten met overeenkomend materiaal, dezelfde dikte en vergelijkbare afmetingen. Dat gemiddelde is een schatting, geen garantie: verschillende receptinstellingen kunnen verschillende resultaten geven.
+
+6. Snel afstellen en storingen
+
+De app bevat correctieregels voor acht veelvoorkomende problemen. De bestaande regels zijn hieronder samengevat als interne hypotheses, niet als gevalideerde machinevoorschriften.
+
+Probleem	Huidige voorgestelde correctie
+Plakt	Onderste pijp 2° eerder; bovenste pijp 3° later.
+Missers	Onderste pijp 2° eerder; uitgang 6 5° eerder.
+Lucht in de zak	Bovenste blazer 10° eerder uit; uitgang 6 5° later.
+Krult/vliegt	Onderste blazer 10° eerder uit; bovenste blazer 10° eerder aan.
+Hoeken krullen	Bovenste blazer 10° langer uit.
+Slechte stapeling	Bovenste blazer 10° langer uit; uitgang 6 5° langer.
+Zak draait op de band	Bovenste blazer 10° langer; onderste blazer 10° eerder uit.
+
+Deze regels moeten aan operatorfeedback worden getoetst. De juiste correctie hangt af van de oorzaak: een probleem dat op lucht lijkt, kan bijvoorbeeld ook door foliegeleiding, spanning, temperatuur of timing worden veroorzaakt.
+
+Veilige werkwijze: verander één instelling tegelijk, leg de oude en nieuwe waarde vast en beoordeel het resultaat voordat je verder corrigeert. De regel “kleine stappen van 2–5°” is een interne werkwijze, geen officiële limiet van de fabrikant.
+
+7. Wat Henk — de AI-technicus — moet kunnen
+
+Henk moet niet alleen instellingen uitrekenen, maar vooral helpen om de juiste instelling voor een specifieke productieklus te vinden.
+
+1. Eerst de praktijk raadplegen
+
+Henk zoekt in Firebase naar vergelijkbare recepten en bekijkt materiaal, dikte, afmetingen, snelheid, operator, opties en status.
+
+2. Een theoretisch startpunt berekenen
+
+Hij toont een eerste voorstel op basis van de beschikbare machinekennis en de interne timingtabel.
+
+3. Het probleem gericht onderzoeken
+
+Henk vraagt wat er misgaat, welke instellingen actief zijn en wat de operator al heeft geprobeerd.
+
+4. Het resultaat leren vastleggen
+
+Na een test registreert de operator wat er veranderde en of het resultaat beter, slechter of goedgekeurd was.
+
+Gewenste presentatie in de app
+
+* Blauw — Theoretisch: berekend startpunt, nog niet bewezen.
+* Groen — Praktijk: instelling die door een operator is goedgekeurd of bewezen.
+* Snel afstellen: gebruikt de actieve receptoptie als uitgangspunt voor een kleine correctie.
+* Uitleg: Henk vertelt kort waarom hij een instelling voorstelt en hoe zeker hij daarvan is.
+
+Henk moet expliciet aangeven of een advies berust op een bewezen recept, een goedgekeurde praktijkinstelling, een theoretische regel of een hypothese. Hij mag geen fabrikantstandaard suggereren als die niet is aangetoond.
+
+Geplande onderdelen die nog gebouwd moeten worden
+
+* De pagina Henk Stroek — AI-technicus.
+* Een audit van welke recepten daadwerkelijk bewezen zijn.
+* Een theoretische berekening van K_start en K_stop.
+* Een productie-evaluatie na iedere test.
+* Het raadplegen van vergelijkbare Firebase-recepten vanuit Henk.
+
+8. Technische appgegevens
+
+Onderdeel	Bekende situatie
+App	Eén HTML-bestand, circa 175 KB
+Versie uit de aangeleverde status	v2.8.1
+Hosting	GitHub Pages
+Database	Firebase Realtime Database, regio Europe-West1
+AI-integratie	Gepland via Anthropic Claude Sonnet 4.6
+Recepten	Basisrecepten, opties, foto’s en toebehoren
+Productiegegevens	Operator, klant, materiaal, dikte, snelheid en opmerkingen
+
+De receptstructuur bevat onder meer:
+
+* Afmetingen, materiaal en snelheid.
+* De vijf luchtkanalen met aan- en uitmomenten.
+* Start en stop doorvoer.
+* Afneempositie in millimeters en afneemmoment in graden.
+* Operator, klant, opmerkingen en receptstatus.
+* Meerdere receptopties met datum en operator.
+* Foto’s en gegevens over toebehoren.
+
+Beveiliging
+
+Omdat de app via GitHub Pages in een browser draait, mag een Anthropic API-sleutel niet in de HTML worden opgenomen. Laat AI-verzoeken via een beveiligde server of Cloud Function lopen. Beveilig ook de Firebase-regels; een database-URL alleen zegt niets over de toegangsbeveiliging.
+
+9. Wat nog bevestigd moet worden
+
+Dit zijn de belangrijkste open punten, in volgorde van praktisch belang.
+
+1. KPP-folie van 20 micron
+
+Exacte materiaalomschrijving en het aanbevolen temperatuurbereik van de folieleverancier. Zonder die gegevens is er geen betrouwbare standaardtemperatuur vastgesteld.
+
+2. Start en stop doorvoer
+
+De precieze betekenis, schaalrichting en invloed van beide waarden op jouw machine. Hiervoor is een foto van het bedieningsscherm of de handleiding nodig.
+
+3. Werkelijke sealtemperatuur en residu
+
+De actuele temperatuurinstelling, productiesnelheid, het sealresultaat en wanneer het residu ontstaat.
+
+4. Bewezen luchtinstellingen
+
+De oorspronkelijke receptfoto’s of databasewaarden vergelijken met de timingtabel en de resultaten uit productie.
+
+Conclusie
+
+De belangrijkste verbetering voor jouw operator-app is dat Henk machinekennis, vergelijkbare recepten en echte testresultaten combineert, zonder ze door elkaar te halen. Zo kan hij steeds beter adviseren, terwijl de operator de controle houdt over de instellingen en de beoordeling.
+
+Voor de huidige vraag over KPP van 0,020 mm zijn de eerste twee ontbrekende gegevens de exacte materiaalomschrijving en de huidige sealtemperatuur. Voor start en stop doorvoer is een foto van het bedieningsscherm de betrouwbaarste volgende stap.
+
+===== DOCUMENT 3: werkwijze slim receptenboek (theoretisch startrecept) =====
+Volledige planinhoud
+
+# Slim Receptenboek — Theoretisch Startrecept Hudson Sharp 5750W
+## Doel
+Bouw een rekenmodule voor het slimme receptenboek van de Hudson Sharp 5750W.
+De module berekent voor iedere combinatie van:
+- zakbreedte
+- zaklengte
+- LDPE-filmdikte
+- machinesnelheid in ZPM
+een theoretisch startrecept.
+De output bestaat minimaal uit:
+1. Start doorvoer
+2. Stop doorvoer
+3. Afneemmoment
+4. Lastijd
+De berekende waarden zijn theoretische startwaarden en nooit automatisch bewezen optimale instellingen.
+Werkwijze:
+Theoretisch startrecept
+→ productie
+→ beoordelen
+→ corrigeren
+→ opnieuw produceren
+→ goedkeuren
+→ bewezen recept
+Een instelling wordt pas een bewezen recept nadat de productie daadwerkelijk goed is beoordeeld.
+---
+## 1. Machinebasis
+Machine:
+Hudson Sharp 5750W
+Eigenschappen:
+- Servo aangedreven
+- Werkt met ZPM
+- Eén cyclus = 360°
+- Instellingen kunnen onder andere in graden per cyclus en milliseconden worden weergegeven.
+### Cyclustijd
+```text
+CycleTime_ms = 60000 / ZPM
+
+Bij 220 ZPM:
+
+60000 / 220 = 272,73 ms
+
+Omrekening tijd ↔ graden
+
+Degrees = Time_ms / CycleTime_ms × 360
+
+Omgekeerd:
+
+Time_ms = Degrees / 360 × CycleTime_ms
+
+Deze omzetting moet consequent worden gebruikt.
+
+⸻
+
+2. Input
+
+Minimaal:
+
+Zakbreedte_mm
+Zaklengte_mm
+FilmDikte_mm
+ZPM
+
+Voorbeeld:
+
+Zakbreedte = 340 mm
+Zaklengte = 440 mm
+FilmDikte = 0,026 mm
+ZPM = 220
+
+Dit is:
+
+34 × 44 × 0,026 LDPE — 220 ZPM
+
+⸻
+
+3. Theorie versus bewezen data
+
+Werk met twee lagen.
+
+Laag A — theoretisch startmodel
+
+Voor een nieuwe maat waarvoor geen bewezen recept bestaat.
+
+Laag B — empirisch receptmodel
+
+Zodra een recept daadwerkelijk geproduceerd en goedgekeurd is, wordt het opgeslagen als bewezen praktijkdata.
+
+Nieuwe berekeningen moeten vervolgens zoveel mogelijk gebruikmaken van vergelijkbare bewezen recepten.
+
+Een theoretische berekening is dus nooit automatisch een bewezen instelling.
+
+⸻
+
+4. Start doorvoer
+
+Theoretisch:
+
+StartDoorvoer = f(Zaklengte, ZPM, MachineKalibratie)
+
+Conceptueel:
+
+StartDoorvoer = Zaklengte × ZPM × K_start
+
+K_start mag niet als willekeurige constante worden verzonnen.
+
+Deze factor moet, zodra voldoende data beschikbaar is, worden afgeleid uit bewezen Hudson Sharp 5750W-recepten.
+
+Bij onvoldoende data:
+
+* theoretische startwaarde gebruiken;
+* duidelijk markeren als ongekalibreerd;
+* niet presenteren als bewezen.
+
+⸻
+
+5. Stop doorvoer
+
+Stopdoorvoer wordt afzonderlijk berekend.
+
+Niet automatisch gelijk aan startdoorvoer.
+
+Conceptueel:
+
+StopDoorvoer = StartDoorvoer × K_stop
+
+K_stop moet worden afgeleid uit echte machine-/productiedata zodra voldoende bewezen recepten beschikbaar zijn.
+
+Factoren:
+
+* zaklengte
+* ZPM
+* filmtype
+* filmdikte
+* machinegedrag
+* bewezen instellingen
+
+Bij onvoldoende data:
+
+theoretische startwaarde + status nog niet bewezen.
+
+⸻
+
+6. Afneemmoment
+
+Gebruik de cyclustijd.
+
+AfneemMoment_graden =
+AfneemTijd_ms / CycleTime_ms × 360
+
+Omgekeerd:
+
+AfneemTijd_ms =
+AfneemMoment_graden / 360 × CycleTime_ms
+
+Het systeem moet intern kunnen rekenen met zowel milliseconden als graden per cyclus.
+
+De optimale waarde moet worden bepaald door:
+
+1. machinekarakteristiek;
+2. zaklengte;
+3. snelheid;
+4. vergelijkbare bewezen recepten.
+
+⸻
+
+7. Lastijd
+
+Gebruik niet simpelweg:
+
+Lastijd = FilmDikte × vaste factor
+
+Lastijd is afhankelijk van onder andere:
+
+* LDPE-filmdikte
+* sealtemperatuur
+* machinesnelheid
+* contactconditie
+* machinekarakteristiek
+* bestaande bewezen recepten
+
+Conceptueel:
+
+Lastijd = f(FilmDikte, Temperatuur, ZPM, MachineKalibratie)
+
+Bij nieuwe recepten:
+
+theoretische startwaarde.
+
+Bij voldoende historische data:
+
+empirisch gekalibreerd model.
+
+⸻
+
+8. Temperatuur
+
+Temperatuur hoort bij het recept, maar de kernberekening bestaat uit:
+
+* Start doorvoer
+* Stop doorvoer
+* Afneemmoment
+* Lastijd
+
+Verander een bewezen sealtemperatuur niet automatisch alleen omdat een nieuwe afmeting wordt ingevoerd.
+
+Bij hetzelfde materiaal en dezelfde filmdikte moet een bewezen temperatuur als referentie worden gebruikt.
+
+Temperatuurcorrecties alleen op basis van voldoende productiedata.
+
+⸻
+
+9. Vergelijkbare recepten
+
+Prioriteit:
+
+1. exact hetzelfde recept;
+2. zelfde LDPE-filmdikte;
+3. zelfde of vergelijkbare zaklengte;
+4. zelfde of vergelijkbare zakbreedte;
+5. zelfde ZPM;
+6. zelfde materiaal;
+7. vergelijkbare productieconditie.
+
+Maak onderscheid tussen:
+
+* Exact bewezen recept
+* Afgeleid startrecept
+* Theoretisch recept
+
+⸻
+
+10. Interpolatie
+
+Als meerdere bewezen recepten beschikbaar zijn, mag Claude interpoleren.
+
+Voorbeeld:
+
+Bewezen:
+30 × 40 × 0,026 — 220 ZPM
+Bewezen:
+40 × 50 × 0,026 — 220 ZPM
+Nieuwe maat:
+35 × 45 × 0,026 — 220 ZPM
+
+De nieuwe instelling kan tussen deze bewezen waarden worden geschat.
+
+Gebruik bij voldoende data een regressie-/interpolatiemodel.
+
+Bij kleine datasets:
+
+eenvoudige interpolatie heeft de voorkeur boven een complex model.
+
+⸻
+
+11. Extrapolatie
+
+Nieuwe maten buiten het bereik van bewezen data moeten als onzeker worden behandeld.
+
+Voorbeeld:
+
+Bewezen bereik:
+
+30–40 cm breedte
+
+Nieuwe maat:
+
+55 cm breedte
+
+Niet presenteren als bewezen voorspelling.
+
+Status:
+
+THEORETISCH / EXTRAPOLATIE
+
+Productiecontrole verplicht.
+
+⸻
+
+12. Receptstatus
+
+Gebruik:
+
+THEORETISCH
+GETEST
+AANGEPAST
+GOEDGEKEURD
+BEWEZEN
+
+THEORETISCH
+
+Nog nooit geproduceerd.
+
+GETEST
+
+Geproduceerd maar nog niet definitief goedgekeurd.
+
+AANGEPAST
+
+Na productie aangepast.
+
+GOEDGEKEURD
+
+Operator heeft aangegeven dat het resultaat goed is.
+
+BEWEZEN
+
+Goedgekeurd recept dat als betrouwbare referentie voor toekomstige berekeningen mag worden gebruikt.
+
+⸻
+
+13. Productiebeoordeling
+
+Bewaar per test:
+
+Werkelijk gebruikt:
+Start doorvoer
+Stop doorvoer
+Afneemmoment
+Lastijd
+Temperatuur
+ZPM
+
+Resultaat:
+
+Goed
+Te strak
+Te los
+Seal onvoldoende
+Seal te sterk
+Vouwen
+Onregelmatig
+Snijprobleem
+Doorvoerprobleem
+Overige
+
+De beoordeling wordt onderdeel van de dataset.
+
+⸻
+
+14. Correctielogica
+
+Verander niet automatisch alle instellingen tegelijk.
+
+Bij een probleem:
+
+1. analyseer het probleem;
+2. bepaal de meest waarschijnlijke oorzaak;
+3. wijzig bij voorkeur één relevante parameter;
+4. test opnieuw;
+5. registreer het resultaat.
+
+Voorbeeld:
+
+Probleem:
+Seal onvoldoende
+Eerste correctie:
+Lastijd gecontroleerd verhogen.
+Andere instellingen:
+ongewijzigd.
+
+Zo blijft het causale effect van een wijziging zichtbaar.
+
+⸻
+
+15. Machinekalibratie
+
+Bewaar per bewezen recept:
+
+Zakbreedte
+Zaklengte
+Filmdikte
+Materiaal
+ZPM
+Start doorvoer
+Stop doorvoer
+Afneemmoment
+Lastijd
+Temperatuur
+Productieresultaat
+Correcties
+Datum
+Status
+
+Na voldoende bewezen recepten moet het systeem machine-specifieke relaties opnieuw kunnen bepalen.
+
+Doel:
+
+Theorie
+↓
+Test
+↓
+Werkelijke instelling
+↓
+Resultaat
+↓
+Correctie
+↓
+Goedkeuring
+↓
+Nieuwe trainingsdata
+
+⸻
+
+16. Voorbeeld
+
+Input:
+
+34 × 44 × 0,026 LDPE
+220 ZPM
+
+Eerst:
+
+CycleTime = 60000 / 220
+CycleTime = 272,73 ms
+
+Daarna berekenen:
+
+Start doorvoer = theoretische waarde
+Stop doorvoer = theoretische waarde
+Afneemmoment = theoretische waarde in °
+Lastijd = theoretische waarde in ms
+
+Outputstatus:
+
+THEORETISCH STARTRECEPT
+
+Na productie wordt het recept beoordeeld.
+
+Bij goedkeuring:
+
+Status = BEWEZEN
+
+Vanaf dat moment mag het als referentie worden gebruikt.
+
+⸻
+
+17. Gewenste Claude-output
+
+Bij invoer:
+
+34 × 44 × 0,026 LDPE
+220 ZPM
+
+Output:
+
+THEORETISCH STARTRECEPT
+Product:
+34 × 44 cm
+Materiaal:
+LDPE
+Filmdikte:
+0,026 mm
+Snelheid:
+220 ZPM
+Cyclustijd:
+272,73 ms
+Start doorvoer:
+[berekende waarde]
+Stop doorvoer:
+[berekende waarde]
+Afneemmoment:
+[berekende waarde in °]
+Lastijd:
+[berekende waarde in ms]
+Status:
+THEORETISCH
+Bron:
+Theoretisch model / vergelijkbare bewezen recepten
+Let op:
+Eerst produceren en beoordelen.
+Pas na goedkeuring wordt dit een bewezen recept.
+
+⸻
+
+18. Architectuur
+
+Het slimme receptenboek combineert drie kennislagen.
+
+A. Fysische/mathematische basis
+
+* ZPM
+* cyclustijd
+* graden per cyclus
+* zakafmetingen
+* filmdikte
+
+B. Machinekennis
+
+* Hudson Sharp 5750W
+* machinekarakteristieken
+* machinekalibratie
+
+C. Eigen productiehistorie
+
+* werkelijke instellingen
+* productiebeoordelingen
+* correcties
+* bewezen recepten
+
+Wanneer voldoende betrouwbare data beschikbaar zijn, moet de eigen productiehistorie zwaar meewegen in de voorspelling.
+
+⸻
+
+19. Einddoel
+
+Het doel is geen eenvoudige calculator, maar een slim receptenboek dat leert van bewezen productie.
+
+Nieuwe maat:
+
+Nieuwe maat
+↓
+Vergelijkbare bewezen recepten zoeken
+↓
+Theoretische berekening
+↓
+Startrecept
+↓
+Productie
+↓
+Operator beoordeelt
+↓
+Correctie indien nodig
+↓
+Goedkeuring
+↓
+Bewezen recept
+↓
+Database wordt slimmer
+
+Op termijn moet het systeem daardoor voor steeds meer LDPE-afmetingen een betrouwbare theoretische startinstelling kunnen voorspellen.
+
+Harde regel
+
+Nooit een theoretische formule presenteren als gegarandeerd optimale machine-instelling.
+
+Gebruik:
+
+Theoretisch optimale startinstelling
+
+en pas na productie en goedkeuring:
+
+Bewezen optimale instelling voor deze machine/productcombinatie.
+
+De exacte kalibratiefactoren K_start, K_stop en empirische modellen voor lastijd en afneemmoment mogen nooit worden verzonnen. Ze moeten worden afgeleid uit betrouwbare Hudson Sharp 5750W-recepten en vervolgens worden gevalideerd met echte productie.
+
+===== DOCUMENT 4: standaard blowerinstellingen en breedte-schatting =====
+Hier zijn de standaardinstellingen voor de blowersectie (Stripper Jets en Blowers) voor de wicketzakken (280 x 530 x 0,035 mm, LDPE, 35 µm) op de Hudson Sharp 5750W, uitgedrukt in graden (cyclus 360° = 240 ms bij 250 ZPM). Dit zijn de oorspronkelijke standaardinstellingen, niet de geoptimaliseerde:
+
+Parameter	Standaard Waarde
+Bovenste Blaaspijp	15–30% (15–30/200)
+Bovenste Blaaspijp Aan	15°
+Bovenste Blaaspijp Uit	180°
+Onderdste Blaaspijp	30–50% (30–50/220)
+Onderdste Blaaspijp Aan	30°
+Onderdste Blaaspijp Uit	200°
+Lower Blower Aan	50°
+Lower Blower Uit	300°
+Upper Blower Aan	60°
+Upper Blower Uit	330°
+Uitgang 6 Aan	50°
+Uitgang 6 Af	360°
+
+Volgorde van blazen 
+
+Bovenste blaaspijp
+Onderste blaaspijp
+Lower blower
+Upper blower
+
+Upper blower. Meer druk dan lower blower
+Bovenste blaaspijp. Meer druk dan onderste blaaspijp 
+
+Standaardinstellingen voor de Bewegingsparameters
+De standaardinstellingen voor deze parameters zijn gebaseerd op de typische fabrieksinstellingen van de Hudson Sharp 5750W voor wicketzakproductie. Hier zijn de standaardinstellingen:
+Parameter	Standaard Waarde
+Aantal Graden per Cyclus	360.0°
+Interruptie	4 zakken
+Start Vertraging	1 zak
+Stop Vertraging	1 zak
+Index Tijd	5.0 zakken
+Pakket Steun	4 zakken
+Toelichting
+* Aantal Graden per Cyclus: De standaard is 360°, wat overeenkomt met een volledige cyclus van 240 ms bij 250 ZPM. De huidige waarde van 145.0° wijkt af en kan wijzen op een aangepaste cyclus, mogelijk om de snelheid of timing te optimaliseren.
+* Interruptie: Standaard 4 zakken, wat aangeeft hoe vaak de machine een onderbreking in de cyclus maakt. De huidige 5 zakken suggereren een aanpassing.
+* Start Vertraging: Standaard 1 zak, overeenkomend met de huidige instelling, wat een vertraging van één cyclus bij het starten aangeeft.
+* Stop Vertraging: Standaard 1 zak, maar de huidige 2 zakken wijzen op een langere vertraging bij het stoppen, mogelijk om stapeling te verbeteren.
+* Index Tijd: Standaard 5.0 zakken, wat de tijd aangeeft die nodig is om de folie te indexeren. De huidige 4.0 zakken suggereren een verkorting.
+* Pakket Steun: Standaard 4 zakken, overeenkomend met de huidige instelling, wat de ondersteuning van de stapel aangeeft.
+
+Hudson Sharp 5750W voor wicketzakproductie (280 x 530 x 0,035 mm, LDPE, 35 µm):
+Parameter	Standaard Waarde
+Start Doorvoer	18 mm
+Stop Doorvoer	5 mm
+Afneem Moment	12,6° (standaard duur)
+Toelichting
+* Start Doorvoer: Standaard 18 mm, wat de beginafstand van de foliebeweging aangeeft. De huidige 19 mm wijst op een lichte aanpassing.
+* Stop Doorvoer: Standaard 5 mm, overeenkomend met de huidige instelling, wat de eindafstand van de foliebeweging aangeeft.
+* Afneem Moment: Standaard 12,6° (duur), gebaseerd op eerdere context voor Uitgang 6. De huidige 16 graden en 1 mm/0 ms zijn afwijkend en kunnen een specifieke aanpassing zijn.
+Deze standaardwaarden dienen als startpunt; afwijkingen kunnen worden aangepast voor optimalisatie. Laat me weten als je meer details nodig hebt!
+
+Verband breedte zak 
+
+Om te bepalen of er een verband bestaat tussen de breedte van de wicketzakken (bijv. 20 cm, 25 cm, 30 cm, 35 cm, 40 cm, 45 cm, 50 cm) en de instellingen van de onderste blaaspijp, bovenste blaaspijp, lower blower, upper blower, en uitgang 6 op de Hudson Sharp 5750W, kunnen we een analyse maken op basis van de beschikbare gegevens en de fysieke werking van de machine. De instellingen (drukpercentages, aan/uit-tijden, en drukwaarden) zijn afhankelijk van factoren zoals zakbreedte, folie-eigenschappen (LDPE, 30 µm in dit geval), en productiesnelheid. Hieronder werk ik dit uit.
+Algemene Overwegingen
+* Zakbreedte: Een bredere zak vereist mogelijk een grotere luchtstroom om de folie gelijkmatig te stabiliseren en te positioneren. Dit kan leiden tot een verhoging van de drukpercentages en aanpassingen in de timing van de blaaspijpen en blowers.
+* Onderste Blaaspijp: Creëert een opwaartse luchtstroom om de zak naar de wicket te leiden; de intensiteit en timing moeten toenemen met bredere zakken om voldoende lift te bieden.
+* Bovenste Blaaspijp: Stabiliseert de folie van bovenaf; een bredere zak kan meer lucht nodig hebben om kreuken te voorkomen.
+* Lower Blower en Upper Blower: Ondersteunen de blaaspijpen en helpen bij het positioneren; de druk en timing moeten mogelijk worden aangepast om de bredere folie te beheren.
+* Uitgang 6: Regelt een specifieke luchtstroom of mechanische actie (vaak een stripper jet of aanvullende luchtstroom); de timing kan afhankelijk zijn van de zakbreedte om synchronisatie te waarborgen.
+Aanname en Analyse
+Omdat exacte gegevens voor alle breedtes (20 cm, 25 cm, 30 cm, 35 cm, 40 cm, 45 cm, 50 cm) niet beschikbaar zijn, baseer ik de analyse op de huidige standaardinstellingen voor 22 cm breedte en schaal deze logisch op voor bredere zakken. De standaardinstellingen voor 22 cm breedte (uit het vorige overzicht) dienen als basis:
+* Onderste Blaaspijp: 30–50% (30–50/220), Aan: 30°, Uit: 200°
+* Bovenste Blaaspijp: 15–30% (15–30/200), Aan: 15°, Uit: 180°
+* Lower Blower: Aan: 50°, Uit: 300°, Druk: 0,2–0,4 bar
+* Upper Blower: Aan: 60°, Uit: 330°, Druk: 0,2–0,4 bar
+* Uitgang 6: Aan: 50°, Uit: 360°
+Met een toename in breedte (van 22 cm naar 50 cm) kunnen we een lineaire of proportionele aanpassing verwachten in de luchtdruk en timing, afhankelijk van de verhouding van de breedte. De verhouding van 22 cm tot 50 cm is ongeveer 1:2,27, wat een richtlijn biedt voor schaling.
+Voorstel voor Verband
+Hieronder geef ik een geschatte tabel met aangepaste instellingen gebaseerd op de breedte, met interpolatie en extrapolatie van de standaardwaarden voor 22 cm. De waarden zijn indicatief en moeten in de praktijk worden getest en verfijnd.
+Zakbreedte (cm)	Onderste Blaaspijp	Bovenste Blaaspijp	Lower Blower	Upper Blower	Uitgang 6
+20	25–45% (25–45/220), Aan: 30°, Uit: 200°	10–25% (10–25/200), Aan: 15°, Uit: 180°	Aan: 50°, Uit: 300°, Druk: 0,2–0,4 bar	Aan: 60°, Uit: 330°, Druk: 0,2–0,4 bar	Aan: 50°, Uit: 360°
+25	30–50% (30–50/220), Aan: 30°, Uit: 200°	15–30% (15–30/200), Aan: 15°, Uit: 180°	Aan: 50°, Uit: 300°, Druk: 0,2–0,4 bar	Aan: 60°, Uit: 330°, Druk: 0,2–0,4 bar	Aan: 50°, Uit: 360°
+30	35–55% (35–55/220), Aan: 30°, Uit: 210°	20–35% (20–35/200), Aan: 15°, Uit: 190°	Aan: 50°, Uit: 300°, Druk: 0,3–0,5 bar	Aan: 60°, Uit: 330°, Druk: 0,3–0,5 bar	Aan: 50°, Uit: 360°
+35	40–60% (40–60/220), Aan: 30°, Uit: 220°	25–40% (25–40/200), Aan: 15°, Uit: 200°	Aan: 50°, Uit: 310°, Druk: 0,3–0,5 bar	Aan: 60°, Uit: 340°, Druk: 0,3–0,5 bar	Aan: 50°, Uit: 360°
+40	45–65% (45–65/220), Aan: 30°, Uit: 230°	30–45% (30–45/200), Aan: 15°, Uit: 210°	Aan: 50°, Uit: 310°, Druk: 0,4–0,6 bar	Aan: 60°, Uit: 340°, Druk: 0,4–0,6 bar	Aan: 50°, Uit: 360°
+45	50–70% (50–70/220), Aan: 30°, Uit: 240°	35–50% (35–50/200), Aan: 15°, Uit: 220°	Aan: 50°, Uit: 320°, Druk: 0,4–0,6 bar	Aan: 60°, Uit: 350°, Druk: 0,4–0,6 bar	Aan: 50°, Uit: 360°
+50	55–75% (55–75/220), Aan: 30°, Uit: 250°	40–55% (40–55/200), Aan: 15°, Uit: 230°	Aan: 50°, Uit: 320°, Druk: 0,4–0,6 bar	Aan: 60°, Uit: 350°, Druk: 0,4–0,6 bar	Aan: 50°, Uit: 360°
+Verklaring van het Verband
+1. Onderste Blaaspijp en Bovenste Blaaspijp:
+    * De drukpercentages (bijv. 15–30% naar 40–55%) nemen toe met de breedte om een grotere oppervlakte te bedienen. De schaal (200 of 220) blijft consistent, maar het percentage stijgt met ongeveer 5–10% per 5–10 cm toename in breedte.
+    * De aan/uit-tijden verlengen licht (bijv. 200° naar 230° voor onderste, 180° naar 230° voor bovenste) om de luchtstroom langer actief te houden voor bredere zakken.
+2. Lower Blower en Upper Blower:
+    * De aan/uit-tijden verschuiven licht (bijv. 300° naar 320° voor lower, 330° naar 350° voor upper) om de bredere folie beter te ondersteunen.
+    * De druk stijgt van 0,2–0,4 bar naar 0,4–0,6 bar naarmate de breedte toeneemt, met een startwaarde die proportioneel wordt aangepast (bijv. 0,25 bar naar 0,35 bar).
+3. Uitgang 6:
+    * De timing blijft constant (50° aan, 360° uit) omdat dit waarschijnlijk een vaste synchronisatiefunctie heeft die minder afhankelijk is van breedte, maar dit kan in de praktijk worden getest.
+Opmerkingen
+* Deze waarden zijn schattingen gebaseerd op de trend van de standaardinstellingen voor 22 cm. Praktijktests zijn essentieel om de optimale instellingen te bevestigen.
+* Controleer de manometers en pas de draaiknoppen aan om de druk te kalibreren.
+* Bij bredere zakken (>40 cm) kan extra aandacht nodig zijn voor folie-alignment en eventueel een verhoging van de foliespanning.
+Laat me weten als je verdere verfijning of testen wilt!

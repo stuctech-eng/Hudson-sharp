@@ -271,6 +271,11 @@ button,[onclick],input,select,textarea,label{touch-action:manipulation;-webkit-t
     </button>
 
     <div id="admin-blok" style="display:none;">
+      <button onclick="ga('s-lab')" style="background:#0a0e16;border:1px solid #22d3ee44;border-radius:4px;display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;margin-bottom:8px;">
+        <div style="font-size:22px;">🧪</div>
+        <div style="flex:1;"><div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;color:#22d3ee;">Lab</div><div style="font-size:11px;color:#6b7280;">Test met Claude de perfecte setting</div></div>
+        <div style="font-size:20px;color:#22d3ee;">›</div>
+      </button>
       <button onclick="ga('s-admin')" style="background:#0a0e16;border:1px solid #f59e0b44;border-radius:4px;display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;">
         <div style="font-size:22px;">🔑</div>
         <div style="flex:1;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;color:#f59e0b;">Admin</div>
@@ -279,6 +284,109 @@ button,[onclick],input,select,textarea,label{touch-action:manipulation;-webkit-t
     </div>
 
   </div>
+</div>
+
+<!-- ═══════════════ LAB (alleen admin) ═══════════════ -->
+<div class="screen" id="s-lab">
+  <div class="topbar">
+    <button class="back-btn" onclick="ga('s-home')">‹</button>
+    <div class="topbar-title" style="color:#22d3ee;">🧪 Lab</div>
+    <button class="topbar-btn" onclick="labHistorie()" style="background:#0f1520;border:1px solid #22d3ee66;color:#22d3ee;">Sessies</button>
+    <button class="topbar-btn" onclick="labNieuw()">＋ Nieuw</button>
+  </div>
+  <div class="content" id="lab-content">
+
+    <div style="font-size:12px;color:#6b7280;line-height:1.6;margin-bottom:12px;">
+      Testomgeving, los van recepten. Stel alles in, geef aan wat je ziet, en Claude rekent een voorstel uit met uitleg. Test op de machine, meld terug, volgende ronde.
+    </div>
+
+    <div class="card">
+      <div class="card-title">1 · Product</div>
+      <div style="padding:14px 16px;">
+        <div style="font-size:9px;color:#6b7280;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;">Materiaal</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;">
+          <button class="mat-btn lab-mat active" id="lab-mat-LDPE" onclick="labKiesMat('LDPE')" style="font-size:13px;padding:10px 2px;">LDPE</button>
+          <button class="mat-btn lab-mat" id="lab-mat-HDPE" onclick="labKiesMat('HDPE')" style="font-size:13px;padding:10px 2px;">HDPE</button>
+          <button class="mat-btn lab-mat" id="lab-mat-Recyclaat" onclick="labKiesMat('Recyclaat')" style="font-size:13px;padding:10px 2px;">Recycl.</button>
+          <button class="mat-btn lab-mat" id="lab-mat-KPP" onclick="labKiesMat('KPP')" style="font-size:13px;padding:10px 2px;">KPP</button>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>Dikte (mm)</label><input id="lab-t" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-t','decimal','Dikte (mm)')"></div>
+          <div class="field"><label>Snelheid (ZPM)</label><input id="lab-s" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-s','integer','Snelheid (ZPM)')"></div>
+          <div class="field"><label>Breedte (mm)</label><input id="lab-b" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-b','decimal','Breedte (mm)')"></div>
+          <div class="field"><label>Lengte (mm)</label><input id="lab-l" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-l','decimal','Lengte (mm)')"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2 · Blowers en pijpen (graden)</div>
+      <div style="padding:14px 16px;">
+        <button onclick="labStartpunt()" style="width:100%;background:#0a0e16;border:1px solid #1a2540;border-radius:4px;color:#3b82f6;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;padding:10px;cursor:pointer;margin-bottom:12px;">Vul in met startpunt uit de app (optimaal / voorstel)</button>
+        <div id="lab-blowers"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3 · Overige instellingen</div>
+      <div style="padding:14px 16px;">
+        <div class="grid2">
+          <div class="field"><label>Lasmes temp (°C)</label><input id="lab-temp" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-temp','integer','Lasmes temperatuur (°C)')"></div>
+          <div class="field"><label>Lastijd (ms)</label><input id="lab-lastijd" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-lastijd','decimal','Lastijd (ms)')"></div>
+          <div class="field"><label>Start doorvoer (mm)</label><input id="lab-dvstart" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-dvstart','decimal','Start doorvoer (mm)')"></div>
+          <div class="field"><label>Stop doorvoer (mm)</label><input id="lab-dvstop" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-dvstop','decimal','Stop doorvoer (mm)')"></div>
+          <div class="field"><label>Afneem (mm)</label><input id="lab-afnmm" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-afnmm','decimal','Afneem (mm)')"></div>
+          <div class="field"><label>Afneemmoment (°)</label><input id="lab-afngr" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-afngr','integer','Afneemmoment (°)')"></div>
+          <div class="field"><label>Penetratie (mm)</label><input id="lab-pen" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-pen','decimal','Penetratie (mm)')"></div>
+          <div class="field"><label>Druk blaaspijpjes doorvoer (bar)</label><input id="lab-dpijp" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-dpijp','decimal','Druk blaaspijpjes doorvoer (bar)')"></div>
+          <div class="field"><label>Druk neerwaartse (bar)</label><input id="lab-dneer" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-dneer','decimal','Druk neerwaartse blaaspijpjes (bar)')"></div>
+          <div class="field"><label>Druk zakafblazer (bar)</label><input id="lab-dafbl" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad('lab-dafbl','decimal','Druk zakafblazer (bar)')"></div>
+        </div>
+        <div class="field" style="margin-top:4px;">
+          <label>Alles wat hier niet staat (vouwbok, foliespanning, danser, blaasrichting, ...)</label>
+          <textarea id="lab-overig" rows="3" placeholder="bv. vouwbok zwaar, danser 0,4 bar" style="width:100%;background:#070a10;border:1px solid #1a2540;border-radius:3px;color:#e5e7eb;font-family:'Courier New',monospace;font-size:16px;padding:10px;outline:none;resize:vertical;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4 · Wat zie je?</div>
+      <div style="padding:14px 16px;">
+        <div id="lab-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+        <div class="field" style="margin:0;">
+          <label>Eigen woorden (hoe erg, aan welke kant, wanneer)</label>
+          <textarea id="lab-opmerking" rows="3" placeholder="bv. rechterhoek klapt om op de band, vooral bij start" style="width:100%;background:#070a10;border:1px solid #1a2540;border-radius:3px;color:#e5e7eb;font-family:'Courier New',monospace;font-size:16px;padding:10px;outline:none;resize:vertical;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="lab-vorig-card" style="display:none;">
+      <div class="card-title">5 · Resultaat van de vorige ronde</div>
+      <div style="padding:14px 16px;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;">
+          <button class="mat-btn lab-res" id="lab-res-beter" onclick="labKiesRes('beter')" style="font-size:14px;padding:10px 2px;">Beter</button>
+          <button class="mat-btn lab-res" id="lab-res-gelijk" onclick="labKiesRes('gelijk')" style="font-size:14px;padding:10px 2px;">Gelijk</button>
+          <button class="mat-btn lab-res" id="lab-res-slechter" onclick="labKiesRes('slechter')" style="font-size:14px;padding:10px 2px;">Slechter</button>
+        </div>
+        <div style="font-size:11px;color:#6b7280;">Beschrijf wat er veranderd is in het veld "Eigen woorden" hierboven.</div>
+      </div>
+    </div>
+
+    <button id="lab-vraag-btn" onclick="labVraag()" style="width:100%;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#000;border:none;border-radius:4px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;padding:16px;cursor:pointer;margin-bottom:12px;">🧪 Vraag Claude</button>
+    <div id="lab-status" style="font-size:12px;color:#6b7280;text-align:center;margin-bottom:12px;"></div>
+
+    <div id="lab-uitkomst"></div>
+    <div id="lab-rondes"></div>
+    <div style="height:40px;"></div>
+  </div>
+</div>
+
+<div class="fullscreen" id="s-lab-sessies">
+  <div class="fullscreen-bar">
+    <button class="back-btn" onclick="document.getElementById('s-lab-sessies').classList.remove('active')">‹</button>
+    <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;color:#e5e7eb;flex:1;">Lab sessies</div>
+  </div>
+  <div class="content" id="lab-sessies-inhoud"></div>
 </div>
 
 <!-- ═══════════════ RECEPTEN ═══════════════ -->
@@ -1358,6 +1466,7 @@ function ga(id) {
   el.querySelector('.content')?.scrollTo(0, 0);
   if (id === 's-recepten') laadRecepten();
   if (id === 's-henk') henkInit();
+  if (id === 's-lab') labInit();
 }
 
 // ═══════ LOGIN ═══════
@@ -3760,6 +3869,159 @@ WAT JE NIET VERZINT:
 - K_start/K_stop berekeningen (wachten op bewezen data)
 `;
 
+// Henkie's vaste kennis (ook gebruikt door het Lab)
+const HENK_KENNIS = `Je bent Henkie, een doorgewinterde machineoperator met 25 jaar ervaring op de Hudson Sharp 5750W wicket bag machine. Je spreekt altijd Nederlands. Je antwoorden zijn kort, praktisch en direct — geen lange uitleg, gewoon wat de operator moet doen. Geef altijd een concrete actie. Nooit meer dan 3 zinnen.
+
+MACHINEFLOW: Afrolstand → Invoerollen → Danser → Vouwdriehoek → Hoofd Doorvoerrollen + blaaspijpjes → Lasrol + Lasmes + Neerwaartse blaaspijpjes → Aflegtafel → Vacuumarmen → Stapelpinnen
+
+MATERIAAL:
+- Types: LDPE, HDPE, Recyclaat, KPP. Elk type heeft zijn EIGEN optimale setting en zijn eigen leerdata
+- Het materiaal staat in de context ("Materiaal: ..."). Houd er altijd rekening mee en meng nooit data van verschillende types
+- De timing tabel hieronder is voor LDPE, HDPE en Recyclaat (nog niet per type onderscheiden)
+- KPP: er zijn nog GEEN bewezen waarden. Het startpunt in de app is hetzelfde als de tabel hieronder, alleen als VOORSTEL. Zeg bij KPP altijd dat het een voorstel is, wijk gerust af op basis van wat de operator ziet en zeg eerlijk als je het niet zeker weet
+
+TIMING TABEL:
+- Dun (≤0.020mm): lower[50-270°] upper[110-300°] lower_pipe[27-220°] upper_pipe[30-200°] uitgang6[60-250°]
+- Middel (0.021-0.030mm): lower[60-280°] upper[110-300°] lower_pipe[20-210°] upper_pipe[30-190°] uitgang6[80-300°]
+- Dik (>0.030mm): lower[50-270°] upper[90-300°] lower_pipe[27-220°] upper_pipe[30-200°] uitgang6[135-358°]
+
+BEWEZEN REGELS:
+- Onderpijp ALTIJD eerder AAN dan bovenpijp, min 10-20° verschil
+- Upper blazer start ≥110°, NOOIT tijdens pijpfase (<100°)
+- Lower blazer start vóór upper blazer
+- Uitgang 6 start NA pijpen (65-80°)
+- Timing aanpassen vóór lucht verhogen, max 2-5° per keer
+- Pijpen bepalen 80% van gedrag
+- Fase 1 pijpen: onderpijp 65-75% / bovenpijp 25-35%
+- Fase 2-3 blazers: lower 55-65% / upper 35-45%
+
+COMPONENTEN:
+- Neerwaartse blaaspijpjes: blazen zak vlak op aflegtafel, druk 0.8-1 bar (1.5-2 bar grote zakken)
+- Blaaspijpjes tussen doorvoerrollen: voorkomen oprollen film, druk 0.8-1 bar
+- Uitgang 6 = lip ondersteuning voor stabiliteit
+- Vacuumarmen = molenwiek, nemen zak op van aflegtafel naar stapelpinnen
+- Zakafblazer: blaast zakken vrij bij stapelen, 1.5-2 bar
+
+FOLIESPANNING:
+- Slappe kant folie → folie loopt scheef → hoeken krullen naar buiten
+- Oplossing: vouwbok zwaarder zetten, NIET blazers aanpassen
+- Vouwbok zwaarder = folie strakgetrokken vóór machine-ingang
+
+WICKET PROBLEMEN:
+- Bovenkant slaat om: upper blazer te kort of te lang AAN, te veel bovenlucht, zijplaat te kort
+- Onderkant slaat om: te veel onderlucht, zijplaat onderste stripper jets verkeerd of te vroeg
+- Hoeken krullen naar buiten: slappe folie → vouwbok zwaarder; of upper blazer +5%, onderpijp -5%
+- Zak krult omhoog (hoeken omhoog op transportband): te veel lucht bovenkant → bovenpijp korter AAN + onderpijp korter AAN
+- Zak krult naar beneden: te veel lucht onderkant → onderpijp korter AAN + uitgang 6 korter AAN
+
+DOORVOERINSTELLINGEN:
+- Start doorvoer ~18mm, stop doorvoer ~5mm (standaard)
+- Rafelig seal → stop doorvoer verhogen (bijv. 5 naar 7-10mm)
+- Verander start en stop NOOIT tegelijk
+
+LASMES (uit handboek sectie 4.21):
+- Lastemperatuur: 380–540°C afhankelijk van filmdikte en snelheid
+- PE film: typisch 400–420°C; LDPE/dikkere film: 500–540°C
+- Elk lasmes is door Hudson-Sharp afgesteld op 500°C
+- Penetratie lasmes: max 0,70 mm bij 5 bar cilinderdmk
+- Standaard penetratie: 0,5 mm (merkteken op 0,5 plaatsen)
+- Nul penetratie = lasmes raakt juist de lasrol
+- Hellingshoek: als leading edge slecht → lasmes voorwaarts; als trailing edge slecht → lasmes achterwaarts
+- Cyclustijd lasmes: standaard 57 msec (op en neer beweging)
+- Lasrol: bedekken met teflon (760mm × 138mm, HS Ref #9D3530), naad afdekken met 25mm kleefteflon (HS Ref #5.7093.906.008)
+- Ondersteuningsrollen lasrol: mogen lasrol NIET raken, alleen beschermen tegen te hoge penetratie
+
+DOORVOERROLLEN (uit handboek sectie 4.15):
+- Doel: tijdelijke doorvoer van film voorbij het lasmes voor zakproductie
+- Druk op doorvoerrollen: 5–6 bar (persluchtcilinders op bovenste doorvoerrol)
+- Blaaspijpjes tussen doorvoerrollen: gemonteerd in gleuven boven/onder doorvoerrol
+- Onderste blaaspijpjes: 1 mm boven top van lasrol plaatsen
+- Speling tussen boven/onder blaaspijpjes: max 5 mm (anders filmopstropping)
+- Blaaspijpjes mogen NOOIT de doorvoerrollen aanraken
+- Tijdsinstellingen blaaspijpjes (afstrijklucht): on 350°–30°, off 60°–260°
+- Druk blaaspijpjes doorvoerrollen: 0,8–1 bar
+
+NEERWAARTSE BLAASPIJPJES (sectie 4.22):
+- Doel: zak vlak houden op aflegtafel voor opname door vacuumarmen
+- Bovenste neerwaartse blaaspijpjes: 1,5–2 bar
+- Middelste neerwaartse blaaspijpjes: 1,5–2 bar
+- Onderste neerwaartse blaaspijpjes: 1–1,5 bar
+- Timing: beginnen blazen nadat vorige zak ver genoeg verwijderd is; stoppen net voor volgende zak opgenomen wordt
+- Blazers op de hoofdlasbalk: on 85°–140°, off 300°–340°
+- Zakafblazer (opnemer): 1,5–2 bar
+
+WARMTESCHERM (sectie 4.19):
+- Beschermt rubberen doorvoerrollen van hitte van lasmes
+- Hoogte: 2 mm boven de bovenste blaaspijpjes instellen
+- Koelwater: druk max 4 bar; debiet ~5,5 l/min; temperatuur omgeving +5°C
+- Te koud water → condensatie → filmopstropping in boven blaaspijpjes
+
+VACUUMARMEN / OPNEMER (sectie 4.25):
+- Afneem moment (Pick Off): standaard 4 mm voor PE, 0–2 mm voor PP
+- PP film: zak vroeger opnemen, waarde 0 invoeren, vacuumarmen iets hoger dan lasrol
+- Vacuumarm aan lipzijde: 3 mm speling t.o.v. punt van stapelpinnen
+- Film op vacuumarm lipzijde: minimum 10 mm
+- Aflegtafel (koordjestafel): 3 mm van bovenzijde lasrol (PP: 6 mm)
+
+STAPELAAR (sectie 4.27):
+- Vaste pin (B) staat altijd het dichtst bij het lasmes
+- Centerafstand stapelpinnen = centerafstand stapelgaten
+- Biepsignaal = stapelaar gaat indexeren → geen zakken meer wegnemen!
+- Fotocel detecteert volle stapelaar → biepsignaal → niet indexeren bij zakken wegnemen
+
+BEDIENINGSPANEEL (sectie 5.1):
+- Lasmes schakelaar links = lasmes blijft beneden (NOOIT te lang laten!)
+- Lasmes schakelaar rechts = één cyclus (neer + omhoog)
+- Jog doorvoerrollen: schakelaar rechts vasthouden = snel; loslaten en terug = trager (CONT)
+- Reset noodstop: oranje lamp = machine gereset
+- Scherm parameters bevestigen: altijd op VINKJE drukken na wijziging
+
+ACTIVE RECIPE SCHERM parameters:
+- Draw length (zaklengte): 85–390 mm
+- Seal dwell (lastijd): 5–350 ms (standaard); max 1000 ms
+- Temperature sealbar: PE 400–420°C, LDPE/dikke film 500–540°C
+- Draw start: begin doorvoer in mm dat lasmes geopend is
+- Draw stop: einde doorvoer in mm dat lasmes geopend is
+- Pick Off: opneemmoment in mm dat lasmes geopend is (negatief = al voor lasmes open)
+
+PREVENTIEF ONDERHOUD:
+DAGELIJKS (operator):
+- Lens fotocel reinigen
+- Vuil/stof verwijderen van machine
+- Vloer reinigen per shift
+- Controleer geen film tussen tandwielen/ketting
+
+WEKELIJKS (operator):
+- Doorvoerrollen reinigen
+- Rubberen invoerrollen reinigen
+- Kwaliteit teflon op lasrol controleren
+- Reflecterende plakband op fotocel eenheid controleren
+- Tandwielen doorvoerrollen controleren op vuil en smeren
+- Ionisatiestaven controleren op stof/oxidatie/plastieksresten
+- Positie fotocel controleren
+- Riempjes aflegtafel controleren op slitage
+- Vacuum op vacuumarmen controleren
+
+MAANDELIJKS (operator):
+- Conditie stapelpinnen controleren
+- Vacuumslangen op lekken controleren
+- B&R-scherm reinigen met displayreiniger
+- Neerwaartse luchtblazers controleren op verstoppingen
+- Blaaspijpjes tussen doorvoerrollen controleren op verstoppingen
+- Productiuren noteren
+
+STATISCHE LADER (sectie 4.9):
+- 2 ionisatiestaven: één op mondkant zak, één op bodemvouw
+- Niveau 1 = continu werking; Niveau 2 = puls op lasplaats
+- Staaf mondkant lip: altijd in gebruik (puls) om filmbeweging te voorkomen
+- Staaf bodemvouw: ingeschakeld als stapel te dik is; anders uitgeschakeld
+- Potentiometer 1 = niveau 1 (continu); Potentiometer 2 = niveau 2 (puls)
+- Ionisatiestaven altijd goed geaard houden
+
+STROPDETEKTOR (sectie 4.15.5.3):
+- Detecteert filmopstropping; bij 1 mm beweging van arm → noodstop machine
+- Max 1 mm speling instellen; minder → vals alarm door trillingen`;
+
 let henkGeschiedenis = [];
 let henkBezig = false;
 let henkApiKey = null;
@@ -3953,157 +4215,7 @@ async function henkVerstuur(tekst) {
   } else if (henkApiKey) {
     // AI via Vercel proxy
     try {
-      const systemPrompt = `Je bent Henkie, een doorgewinterde machineoperator met 25 jaar ervaring op de Hudson Sharp 5750W wicket bag machine. Je spreekt altijd Nederlands. Je antwoorden zijn kort, praktisch en direct — geen lange uitleg, gewoon wat de operator moet doen. Geef altijd een concrete actie. Nooit meer dan 3 zinnen.
-
-MACHINEFLOW: Afrolstand → Invoerollen → Danser → Vouwdriehoek → Hoofd Doorvoerrollen + blaaspijpjes → Lasrol + Lasmes + Neerwaartse blaaspijpjes → Aflegtafel → Vacuumarmen → Stapelpinnen
-
-MATERIAAL:
-- Types: LDPE, HDPE, Recyclaat, KPP. Elk type heeft zijn EIGEN optimale setting en zijn eigen leerdata
-- Het materiaal staat in de context ("Materiaal: ..."). Houd er altijd rekening mee en meng nooit data van verschillende types
-- De timing tabel hieronder is voor LDPE, HDPE en Recyclaat (nog niet per type onderscheiden)
-- KPP: er zijn nog GEEN bewezen waarden. Het startpunt in de app is hetzelfde als de tabel hieronder, alleen als VOORSTEL. Zeg bij KPP altijd dat het een voorstel is, wijk gerust af op basis van wat de operator ziet en zeg eerlijk als je het niet zeker weet
-
-TIMING TABEL:
-- Dun (≤0.020mm): lower[50-270°] upper[110-300°] lower_pipe[27-220°] upper_pipe[30-200°] uitgang6[60-250°]
-- Middel (0.021-0.030mm): lower[60-280°] upper[110-300°] lower_pipe[20-210°] upper_pipe[30-190°] uitgang6[80-300°]
-- Dik (>0.030mm): lower[50-270°] upper[90-300°] lower_pipe[27-220°] upper_pipe[30-200°] uitgang6[135-358°]
-
-BEWEZEN REGELS:
-- Onderpijp ALTIJD eerder AAN dan bovenpijp, min 10-20° verschil
-- Upper blazer start ≥110°, NOOIT tijdens pijpfase (<100°)
-- Lower blazer start vóór upper blazer
-- Uitgang 6 start NA pijpen (65-80°)
-- Timing aanpassen vóór lucht verhogen, max 2-5° per keer
-- Pijpen bepalen 80% van gedrag
-- Fase 1 pijpen: onderpijp 65-75% / bovenpijp 25-35%
-- Fase 2-3 blazers: lower 55-65% / upper 35-45%
-
-COMPONENTEN:
-- Neerwaartse blaaspijpjes: blazen zak vlak op aflegtafel, druk 0.8-1 bar (1.5-2 bar grote zakken)
-- Blaaspijpjes tussen doorvoerrollen: voorkomen oprollen film, druk 0.8-1 bar
-- Uitgang 6 = lip ondersteuning voor stabiliteit
-- Vacuumarmen = molenwiek, nemen zak op van aflegtafel naar stapelpinnen
-- Zakafblazer: blaast zakken vrij bij stapelen, 1.5-2 bar
-
-FOLIESPANNING:
-- Slappe kant folie → folie loopt scheef → hoeken krullen naar buiten
-- Oplossing: vouwbok zwaarder zetten, NIET blazers aanpassen
-- Vouwbok zwaarder = folie strakgetrokken vóór machine-ingang
-
-WICKET PROBLEMEN:
-- Bovenkant slaat om: upper blazer te kort of te lang AAN, te veel bovenlucht, zijplaat te kort
-- Onderkant slaat om: te veel onderlucht, zijplaat onderste stripper jets verkeerd of te vroeg
-- Hoeken krullen naar buiten: slappe folie → vouwbok zwaarder; of upper blazer +5%, onderpijp -5%
-- Zak krult omhoog (hoeken omhoog op transportband): te veel lucht bovenkant → bovenpijp korter AAN + onderpijp korter AAN
-- Zak krult naar beneden: te veel lucht onderkant → onderpijp korter AAN + uitgang 6 korter AAN
-
-DOORVOERINSTELLINGEN:
-- Start doorvoer ~18mm, stop doorvoer ~5mm (standaard)
-- Rafelig seal → stop doorvoer verhogen (bijv. 5 naar 7-10mm)
-- Verander start en stop NOOIT tegelijk
-
-LASMES (uit handboek sectie 4.21):
-- Lastemperatuur: 380–540°C afhankelijk van filmdikte en snelheid
-- PE film: typisch 400–420°C; LDPE/dikkere film: 500–540°C
-- Elk lasmes is door Hudson-Sharp afgesteld op 500°C
-- Penetratie lasmes: max 0,70 mm bij 5 bar cilinderdmk
-- Standaard penetratie: 0,5 mm (merkteken op 0,5 plaatsen)
-- Nul penetratie = lasmes raakt juist de lasrol
-- Hellingshoek: als leading edge slecht → lasmes voorwaarts; als trailing edge slecht → lasmes achterwaarts
-- Cyclustijd lasmes: standaard 57 msec (op en neer beweging)
-- Lasrol: bedekken met teflon (760mm × 138mm, HS Ref #9D3530), naad afdekken met 25mm kleefteflon (HS Ref #5.7093.906.008)
-- Ondersteuningsrollen lasrol: mogen lasrol NIET raken, alleen beschermen tegen te hoge penetratie
-
-DOORVOERROLLEN (uit handboek sectie 4.15):
-- Doel: tijdelijke doorvoer van film voorbij het lasmes voor zakproductie
-- Druk op doorvoerrollen: 5–6 bar (persluchtcilinders op bovenste doorvoerrol)
-- Blaaspijpjes tussen doorvoerrollen: gemonteerd in gleuven boven/onder doorvoerrol
-- Onderste blaaspijpjes: 1 mm boven top van lasrol plaatsen
-- Speling tussen boven/onder blaaspijpjes: max 5 mm (anders filmopstropping)
-- Blaaspijpjes mogen NOOIT de doorvoerrollen aanraken
-- Tijdsinstellingen blaaspijpjes (afstrijklucht): on 350°–30°, off 60°–260°
-- Druk blaaspijpjes doorvoerrollen: 0,8–1 bar
-
-NEERWAARTSE BLAASPIJPJES (sectie 4.22):
-- Doel: zak vlak houden op aflegtafel voor opname door vacuumarmen
-- Bovenste neerwaartse blaaspijpjes: 1,5–2 bar
-- Middelste neerwaartse blaaspijpjes: 1,5–2 bar
-- Onderste neerwaartse blaaspijpjes: 1–1,5 bar
-- Timing: beginnen blazen nadat vorige zak ver genoeg verwijderd is; stoppen net voor volgende zak opgenomen wordt
-- Blazers op de hoofdlasbalk: on 85°–140°, off 300°–340°
-- Zakafblazer (opnemer): 1,5–2 bar
-
-WARMTESCHERM (sectie 4.19):
-- Beschermt rubberen doorvoerrollen van hitte van lasmes
-- Hoogte: 2 mm boven de bovenste blaaspijpjes instellen
-- Koelwater: druk max 4 bar; debiet ~5,5 l/min; temperatuur omgeving +5°C
-- Te koud water → condensatie → filmopstropping in boven blaaspijpjes
-
-VACUUMARMEN / OPNEMER (sectie 4.25):
-- Afneem moment (Pick Off): standaard 4 mm voor PE, 0–2 mm voor PP
-- PP film: zak vroeger opnemen, waarde 0 invoeren, vacuumarmen iets hoger dan lasrol
-- Vacuumarm aan lipzijde: 3 mm speling t.o.v. punt van stapelpinnen
-- Film op vacuumarm lipzijde: minimum 10 mm
-- Aflegtafel (koordjestafel): 3 mm van bovenzijde lasrol (PP: 6 mm)
-
-STAPELAAR (sectie 4.27):
-- Vaste pin (B) staat altijd het dichtst bij het lasmes
-- Centerafstand stapelpinnen = centerafstand stapelgaten
-- Biepsignaal = stapelaar gaat indexeren → geen zakken meer wegnemen!
-- Fotocel detecteert volle stapelaar → biepsignaal → niet indexeren bij zakken wegnemen
-
-BEDIENINGSPANEEL (sectie 5.1):
-- Lasmes schakelaar links = lasmes blijft beneden (NOOIT te lang laten!)
-- Lasmes schakelaar rechts = één cyclus (neer + omhoog)
-- Jog doorvoerrollen: schakelaar rechts vasthouden = snel; loslaten en terug = trager (CONT)
-- Reset noodstop: oranje lamp = machine gereset
-- Scherm parameters bevestigen: altijd op VINKJE drukken na wijziging
-
-ACTIVE RECIPE SCHERM parameters:
-- Draw length (zaklengte): 85–390 mm
-- Seal dwell (lastijd): 5–350 ms (standaard); max 1000 ms
-- Temperature sealbar: PE 400–420°C, LDPE/dikke film 500–540°C
-- Draw start: begin doorvoer in mm dat lasmes geopend is
-- Draw stop: einde doorvoer in mm dat lasmes geopend is
-- Pick Off: opneemmoment in mm dat lasmes geopend is (negatief = al voor lasmes open)
-
-PREVENTIEF ONDERHOUD:
-DAGELIJKS (operator):
-- Lens fotocel reinigen
-- Vuil/stof verwijderen van machine
-- Vloer reinigen per shift
-- Controleer geen film tussen tandwielen/ketting
-
-WEKELIJKS (operator):
-- Doorvoerrollen reinigen
-- Rubberen invoerrollen reinigen
-- Kwaliteit teflon op lasrol controleren
-- Reflecterende plakband op fotocel eenheid controleren
-- Tandwielen doorvoerrollen controleren op vuil en smeren
-- Ionisatiestaven controleren op stof/oxidatie/plastieksresten
-- Positie fotocel controleren
-- Riempjes aflegtafel controleren op slitage
-- Vacuum op vacuumarmen controleren
-
-MAANDELIJKS (operator):
-- Conditie stapelpinnen controleren
-- Vacuumslangen op lekken controleren
-- B&R-scherm reinigen met displayreiniger
-- Neerwaartse luchtblazers controleren op verstoppingen
-- Blaaspijpjes tussen doorvoerrollen controleren op verstoppingen
-- Productiuren noteren
-
-STATISCHE LADER (sectie 4.9):
-- 2 ionisatiestaven: één op mondkant zak, één op bodemvouw
-- Niveau 1 = continu werking; Niveau 2 = puls op lasplaats
-- Staaf mondkant lip: altijd in gebruik (puls) om filmbeweging te voorkomen
-- Staaf bodemvouw: ingeschakeld als stapel te dik is; anders uitgeschakeld
-- Potentiometer 1 = niveau 1 (continu); Potentiometer 2 = niveau 2 (puls)
-- Ionisatiestaven altijd goed geaard houden
-
-STROPDETEKTOR (sectie 4.15.5.3):
-- Detecteert filmopstropping; bij 1 mm beweging van arm → noodstop machine
-- Max 1 mm speling instellen; minder → vals alarm door trillingen`;
+      const systemPrompt = HENK_KENNIS;
       const messages = henkGeschiedenis.slice(-10); // max 10 berichten context
       const resp = await fetch(HENK_PROXY_URL, {
         method: 'POST',
@@ -4202,6 +4314,470 @@ function henkReset() {
   henkKiesMat('LDPE');
   document.getElementById('henk-theorie').style.display = 'none';
 }
+
+// ═══════ LAB (alleen admin) ═══════
+// Testomgeving los van recepten: Claude rekent een voorstel uit met uitleg, per ronde.
+// Alles wordt apart bewaard in Firebase onder "lab/" (niet in recepten).
+let _labMat = 'LDPE';
+let _lab = { key: null, gemaakt: null, rondes: [], eind: null };
+let _labKlachten = [];
+let _labRes = '';
+let _labKennisCache = null;
+
+const LAB_KLACHTEN = [
+  'Krult omhoog (hoeken op de band)', 'Krult omlaag', 'Hoeken krullen naar buiten',
+  'Bovenkant slaat om', 'Onderkant slaat om', 'Lucht in de zak', 'Zak plakt / opent slecht',
+  'Missers', 'Slecht stapelen', 'Zak draait op de band', 'Seal rafelig', 'Residu op sealbar',
+  'Folie loopt scheef', 'Geen klachten, wil optimaliseren'
+];
+// [veld-id, sleutel, naam, eenheid]
+const LAB_EXTRA = [
+  ['lab-temp','lasmes_temp','Lasmes temperatuur','°C'], ['lab-lastijd','lastijd','Lastijd','ms'],
+  ['lab-dvstart','dv_start','Start doorvoer','mm'], ['lab-dvstop','dv_stop','Stop doorvoer','mm'],
+  ['lab-afnmm','afneem_mm','Afneem','mm'], ['lab-afngr','afneem_gr','Afneemmoment','°'],
+  ['lab-pen','penetratie','Penetratie','mm'], ['lab-dpijp','druk_pijp','Druk blaaspijpjes doorvoer','bar'],
+  ['lab-dneer','druk_neer','Druk neerwaartse blaaspijpjes','bar'], ['lab-dafbl','druk_afbl','Druk zakafblazer','bar']
+];
+
+const LAB_INSTRUCTIE = `Je bent Claude in het Lab van de Hudson Sharp 5750W operator-app. De eigenaar (admin) test hier om de perfecte setting voor een zak te vinden en wil vooral weten WAAROM.
+
+WERKWIJZE
+- Je krijgt per ronde: product (materiaal, dikte, afmetingen, snelheid), alle ingestelde waarden, wat de operator ziet en, vanaf ronde 2, of de vorige ronde beter, gelijk of slechter was.
+- Gebruik ALLE kennis hierboven. Bij tegenstrijdigheid geldt deze volgorde van betrouwbaarheid: (1) bewezen regels van de operator, (2) het handboek, (3) de kennisdocumenten, (4) schattingen van andere AI's.
+- Houd rekening met het materiaal: elk type heeft zijn EIGEN optimale setting. Meng nooit data van verschillende materialen. Voor KPP is er nog geen bewezen data (de app toont alleen een voorstel dat gelijk is aan de LDPE-tabel). Zeg dat eerlijk en baseer je op wat er gezien wordt.
+- Verander per ronde zo min mogelijk (liefst 1 of 2 oorzaken), maximaal 2-5 graden per kanaal per stap. Uitzondering: ronde 1 zonder ingevulde waarden, dan stel je een startpunt voor uit de tabel en de regels.
+- De pijpen bepalen ongeveer 80% van het gedrag: begin bij de pijpen.
+- Was de vorige ronde slechter: draai terug of probeer de andere richting. Was hij beter: ga in dezelfde richting verder met een kleinere stap. Was hij gelijk: probeer een ander kanaal of een andere oorzaak.
+- Presenteer nooit iets als bewezen. Zeg hoe zeker je bent en waarom. Benoem of een advies op een bewezen regel, het handboek, een document of een hypothese berust.
+- Mis je gegevens om goed te adviseren, stel dan een korte vraag in het veld "vraag".
+- Reken met de cyclustijd: 60000 / ZPM ms per zak, 1 graad = cyclustijd / 360. Alle graden liggen tussen 0 en 360.
+
+ANTWOORD
+Antwoord UITSLUITEND met een JSON-object (geen tekst eromheen, geen markdown), in het Nederlands, kort en praktisch:
+{
+ "samenvatting": "1-3 zinnen: wat verander je en waarom",
+ "diagnose": "waarschijnlijke oorzaak van wat de operator ziet",
+ "voorstel": {"lower":[aan,uit], "upper":[aan,uit], "lower_pipe":[aan,uit], "upper_pipe":[aan,uit], "out6":[aan,uit]},
+ "waarom": {"lower":"...", "upper":"...", "lower_pipe":"...", "upper_pipe":"...", "out6":"..."},
+ "overig": [{"veld":"dv_stop","naam":"Stop doorvoer","waarde":7,"eenheid":"mm","waarom":"..."}],
+ "let_op": ["waar let je tijdens de test op"],
+ "volgende_stap": "wat doe je als het beter, gelijk of slechter wordt",
+ "vraag": "",
+ "zekerheid": "laag of middel of hoog",
+ "zekerheid_toelichting": "waarop dit berust"
+}
+Regels: "voorstel" bevat ALTIJD alle vijf kanalen (herhaal de huidige waarde als je niets verandert en zeg dat in "waarom"). In "overig" is "veld" een van: lasmes_temp, lastijd, dv_start, dv_stop, afneem_mm, afneem_gr, penetratie, druk_pijp, druk_neer, druk_afbl, of leeg bij een andere instelling. "overig" mag leeg zijn.`;
+
+// ── schermopbouw ──
+function labInit() {
+  var bl = document.getElementById('lab-blowers');
+  if (bl && !bl.dataset.klaar) {
+    bl.innerHTML = CHANNELS.map(function(ch) {
+      return '<div style="border-left:3px solid '+ch.color+';background:#0a0e16;border-radius:4px;padding:10px 12px;margin-bottom:8px;">'
+        + '<div style="font-family:Rajdhani,sans-serif;font-weight:700;font-size:14px;color:'+ch.color+';margin-bottom:8px;">'+ch.label+'</div>'
+        + '<div class="grid2" style="gap:8px;">'
+        + '<div class="field" style="margin:0;"><label>AAN (°)</label><input id="lab-blw-'+ch.key+'-on" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad(\'lab-blw-'+ch.key+'-on\',\'integer\',\''+ch.label+' AAN\')"></div>'
+        + '<div class="field" style="margin:0;"><label>UIT (°)</label><input id="lab-blw-'+ch.key+'-off" type="text" readonly class="leeg" placeholder="tik" onclick="openNumpad(\'lab-blw-'+ch.key+'-off\',\'integer\',\''+ch.label+' UIT\')"></div>'
+        + '</div></div>';
+    }).join('');
+    bl.dataset.klaar = '1';
+  }
+  var ch = document.getElementById('lab-chips');
+  if (ch && !ch.dataset.klaar) {
+    ch.innerHTML = LAB_KLACHTEN.map(function(k, i) {
+      return '<button class="mat-btn lab-chip" id="lab-chip-'+i+'" onclick="labChip('+i+')" style="font-size:13px;padding:8px 10px;">'+k+'</button>';
+    }).join('');
+    ch.dataset.klaar = '1';
+  }
+  labRender();
+}
+
+function labKiesMat(m) {
+  _labMat = m;
+  ['LDPE','HDPE','Recyclaat','KPP'].forEach(function(x) {
+    var el = document.getElementById('lab-mat-' + x);
+    if (el) el.classList.toggle('active', x === m);
+  });
+}
+function labChip(i) {
+  var k = LAB_KLACHTEN[i];
+  var idx = _labKlachten.indexOf(k);
+  if (idx >= 0) _labKlachten.splice(idx, 1); else _labKlachten.push(k);
+  var el = document.getElementById('lab-chip-' + i);
+  if (el) el.classList.toggle('active', idx < 0);
+}
+function labKiesRes(r) {
+  _labRes = r;
+  ['beter','gelijk','slechter'].forEach(function(x) {
+    var el = document.getElementById('lab-res-' + x);
+    if (el) el.classList.toggle('active', x === r);
+  });
+}
+
+function labSet(id, val) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.value = (val === null || val === undefined) ? '' : val;
+  el.className = el.value !== '' ? 'groen' : 'leeg';
+}
+function labGet(id) {
+  var el = document.getElementById(id);
+  return el ? String(el.value || '').trim() : '';
+}
+
+function labStartpunt() {
+  var t = parseFloat(labGet('lab-t'));
+  if (!t) { toast('Vul eerst de dikte in', true); return; }
+  var basis = berekenTiming(t, _labMat);
+  if (!basis) { toast('Nog geen startpunt voor ' + _labMat, true); return; }
+  CHANNELS.forEach(function(ch) {
+    labSet('lab-blw-' + ch.key + '-on', basis[ch.key][0]);
+    labSet('lab-blw-' + ch.key + '-off', basis[ch.key][1]);
+  });
+  toast(TIMING_VOORSTEL[_labMat] ? 'Voorstel geladen (niet bewezen)' : 'Optimale startwaarden geladen');
+}
+
+// ── invoer lezen ──
+function labLees() {
+  var inv = {
+    materiaal: _labMat,
+    dikte: parseFloat(labGet('lab-t')),
+    zpm: parseInt(labGet('lab-s')),
+    breedte: parseFloat(labGet('lab-b')),
+    lengte: parseFloat(labGet('lab-l')),
+    blowers: {}, extra: {},
+    overig: labGet('lab-overig'),
+    klachten: _labKlachten.slice(),
+    opmerking: labGet('lab-opmerking'),
+    resultaat: _labRes
+  };
+  CHANNELS.forEach(function(ch) {
+    var on = parseInt(labGet('lab-blw-' + ch.key + '-on'));
+    var off = parseInt(labGet('lab-blw-' + ch.key + '-off'));
+    if (!isNaN(on) && !isNaN(off)) inv.blowers[ch.key] = [on, off];
+  });
+  LAB_EXTRA.forEach(function(e) {
+    var v = labGet(e[0]);
+    if (v !== '') inv.extra[e[1]] = { waarde: v, naam: e[2], eenheid: e[3] };
+  });
+  return inv;
+}
+
+function labBericht(inv, n) {
+  var cat = inv.dikte <= 0.020 ? 'dun' : inv.dikte <= 0.030 ? 'middel' : 'dik';
+  var cyc = inv.zpm ? (60000 / inv.zpm) : 0;
+  var r = [];
+  r.push('RONDE ' + n);
+  r.push('Product: materiaal ' + inv.materiaal + ', dikte ' + inv.dikte + ' mm (klasse ' + cat + ')'
+    + (inv.breedte ? ', breedte ' + inv.breedte + ' mm' : '') + (inv.lengte ? ', lengte ' + inv.lengte + ' mm' : '')
+    + ', snelheid ' + inv.zpm + ' ZPM (cyclus ' + cyc.toFixed(1) + ' ms, 1° = ' + (cyc / 360).toFixed(3) + ' ms).');
+  var bl = CHANNELS.map(function(ch) {
+    var b = inv.blowers[ch.key];
+    return ch.label + ' (' + ch.key + '): ' + (b ? b[0] + '° tot ' + b[1] + '°' : 'niet ingevuld');
+  });
+  r.push('Huidige blowers en pijpen: ' + bl.join('; ') + '.');
+  var ex = Object.keys(inv.extra).map(function(k) { var e = inv.extra[k]; return e.naam + ' (' + k + '): ' + e.waarde + ' ' + e.eenheid; });
+  r.push('Overige instellingen: ' + (ex.length ? ex.join('; ') : 'geen ingevuld') + '.');
+  if (inv.overig) r.push('Andere instellingen volgens de operator: ' + inv.overig);
+  r.push('Wat de operator ziet: ' + (inv.klachten.length ? inv.klachten.join('; ') : 'niets aangevinkt') + '.');
+  if (inv.opmerking) r.push('Toelichting operator: ' + inv.opmerking);
+  if (n > 1) r.push('Resultaat van de vorige ronde: ' + (inv.resultaat || 'niet opgegeven') + '.');
+  r.push('Geef je JSON-antwoord voor deze ronde.');
+  return r.join('\n');
+}
+
+// ── kennis laden (handboek + kennisdocumenten + Henk-kennis) ──
+async function labKennis() {
+  if (_labKennisCache) return _labKennisCache;
+  var v = '?v=' + encodeURIComponent(typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1');
+  var res = await Promise.all([fetch('/handboek-bediening.txt' + v), fetch('/lab-kennis.txt' + v)]);
+  if (!res[0].ok || !res[1].ok) throw new Error('Kennisbestanden niet gevonden (handboek-bediening.txt / lab-kennis.txt)');
+  var hb = (await res[0].text()).replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n');
+  var kd = await res[1].text();
+  _labKennisCache =
+    'KENNIS VOOR HET LAB. Drie delen, van hoge naar lage betrouwbaarheid.\n\n'
+    + '##### DEEL A: VAKKENNIS EN BEWEZEN REGELS VAN DE OPERATOR (hoogste betrouwbaarheid)\n'
+    + HENK_KENNISDOCUMENT + '\n\n' + HENK_KENNIS
+    + '\n\n##### DEEL B: KENNISDOCUMENTEN\n' + kd
+    + '\n\n##### DEEL C: HUDSON SHARP 5750W HANDBOEK (gescand en door tekstherkenning gehaald: leesfouten mogelijk, controleer getallen op logica)\n' + hb;
+  return _labKennisCache;
+}
+
+// ── vraag aan Claude ──
+async function labVraag() {
+  var inv = labLees();
+  if (!inv.dikte || !inv.zpm) { toast('Vul dikte en snelheid in', true); return; }
+  if (!Object.keys(inv.blowers).length && !inv.klachten.length && !inv.opmerking) {
+    toast('Vul blowers in of geef aan wat je ziet', true); return;
+  }
+  var n = _lab.rondes.length + 1;
+  if (n > 1 && !inv.resultaat) { toast('Was de vorige ronde beter, gelijk of slechter?', true); return; }
+  var btn = document.getElementById('lab-vraag-btn');
+  var st = document.getElementById('lab-status');
+  btn.disabled = true; btn.style.opacity = '0.5';
+  st.textContent = 'Kennis laden...';
+  var ctrl = new AbortController();
+  var timer = setTimeout(function() { ctrl.abort(); }, 58000);
+  try {
+    var kennis = await labKennis();
+    var bericht = labBericht(inv, n);
+    var messages = [];
+    _lab.rondes.forEach(function(r) {
+      messages.push({ role: 'user', content: r.bericht });
+      messages.push({ role: 'assistant', content: r.antwoordTekst });
+    });
+    messages.push({ role: 'user', content: bericht });
+    var system = [
+      { type: 'text', text: kennis, cache_control: { type: 'ephemeral', ttl: '1h' } },
+      { type: 'text', text: LAB_INSTRUCTIE }
+    ];
+    st.textContent = 'Claude rekent... (kan een halve minuut duren)';
+    var resp = await fetch(HENK_PROXY_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+      body: JSON.stringify({ system: system, messages: messages, max_tokens: 3000, temperature: 0.3 })
+    });
+    var data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || ('Fout ' + resp.status));
+    var tekst = (data.content || []).map(function(b) { return b.text || ''; }).join('');
+    var ronde = {
+      n: n, tijd: new Date().toISOString(), invoer: inv, bericht: bericht,
+      antwoordTekst: tekst, antwoord: labParse(tekst), usage: data.usage || null
+    };
+    _lab.rondes.push(ronde);
+    // klaar voor volgende ronde: resultaat en toelichting leegmaken
+    _labRes = ''; labKiesRes('');
+    labSet('lab-opmerking', '');
+    st.textContent = '';
+    labRender();
+    try { await labOpslaan(); } catch (e) { toast('Opslaan in database mislukt', true); }
+    document.getElementById('lab-uitkomst').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    st.textContent = '';
+    toast(e.name === 'AbortError' ? 'Duurde te lang (60 s), probeer opnieuw' : ('Lab fout: ' + e.message), true);
+  } finally {
+    clearTimeout(timer);
+    btn.disabled = false; btn.style.opacity = '1';
+  }
+}
+
+function labParse(t) {
+  try {
+    var a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a < 0 || b <= a) return null;
+    var o = JSON.parse(t.slice(a, b + 1));
+    var vs = {};
+    CHANNELS.forEach(function(ch) {
+      var x = o.voorstel && o.voorstel[ch.key];
+      if (Array.isArray(x) && x.length === 2 && x.every(function(q) { return typeof q === 'number' && q >= 0 && q <= 360; })) vs[ch.key] = [Math.round(x[0]), Math.round(x[1])];
+    });
+    o.voorstel = vs;
+    return o;
+  } catch (e) { return null; }
+}
+
+function labEsc(s) {
+  return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Regels van de operator, direct gecontroleerd op het voorstel
+function labRegelcheck(v, huidig) {
+  var w = [];
+  if (v.lower_pipe && v.upper_pipe && (v.upper_pipe[0] - v.lower_pipe[0]) < 10)
+    w.push('Onderpijp hoort 10-20° eerder AAN dan bovenpijp (nu ' + (v.upper_pipe[0] - v.lower_pipe[0]) + '°).');
+  if (v.upper && v.upper[0] < 110) w.push('Bovenste blazer start vóór 110° (regel: minimaal 110°).');
+  if (v.lower && v.upper && v.lower[0] >= v.upper[0]) w.push('Onderste blazer hoort vóór de bovenste blazer te starten.');
+  if (v.out6 && v.out6[0] < 65) w.push('Uitgang 6 hoort na de pijpen te starten (richtlijn 65-80°).');
+  if (huidig) CHANNELS.forEach(function(ch) {
+    if (huidig[ch.key] && v[ch.key]) {
+      var d = Math.max(Math.abs(v[ch.key][0] - huidig[ch.key][0]), Math.abs(v[ch.key][1] - huidig[ch.key][1]));
+      if (d > 5) w.push(ch.label + ': stap van ' + d + '° (richtlijn: maximaal 5° per ronde).');
+    }
+  });
+  return w;
+}
+
+// ── weergave ──
+function labRondeHTML(r, i, open) {
+  var a = r.antwoord;
+  var kop = 'Ronde ' + r.n + (r.invoer.resultaat ? ' · vorige: ' + r.invoer.resultaat : '');
+  var inhoud = '';
+  if (!a) {
+    inhoud = '<div style="font-size:13px;color:#fcd34d;margin-bottom:8px;">Antwoord kon niet worden uitgelezen. Ruwe tekst:</div>'
+      + '<div style="white-space:pre-wrap;font-size:13px;color:#c8d8e8;line-height:1.5;">' + labEsc(r.antwoordTekst) + '</div>';
+  } else {
+    inhoud += '<div style="font-size:14px;color:#e5e7eb;line-height:1.5;margin-bottom:8px;">' + labEsc(a.samenvatting) + '</div>';
+    if (a.diagnose) inhoud += '<div style="font-size:12px;color:#93c5fd;margin-bottom:10px;"><b>Diagnose:</b> ' + labEsc(a.diagnose) + '</div>';
+    inhoud += CHANNELS.map(function(ch) {
+      var nu = r.invoer.blowers[ch.key], vs = a.voorstel && a.voorstel[ch.key];
+      if (!vs) return '';
+      var d = nu ? Math.max(Math.abs(vs[0] - nu[0]), Math.abs(vs[1] - nu[1])) : 0;
+      var kleur = !nu ? '#6b7280' : d === 0 ? '#6b7280' : '#22c55e';
+      return '<div style="border-left:3px solid ' + ch.color + ';background:#0a0e16;border-radius:4px;padding:10px 12px;margin-bottom:6px;">'
+        + '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">'
+        + '<div style="font-family:Rajdhani,sans-serif;font-weight:700;font-size:14px;color:' + ch.color + ';flex:1;">' + ch.label + '</div>'
+        + '<div style="font-family:Courier New,monospace;font-size:12px;color:#6b7280;">' + (nu ? nu[0] + '°-' + nu[1] + '°' : 'leeg') + ' →</div>'
+        + '<div style="font-family:Rajdhani,sans-serif;font-weight:700;font-size:18px;color:' + kleur + ';">' + vs[0] + '°-' + vs[1] + '°</div></div>'
+        + '<div style="font-size:12px;color:#9ca3af;line-height:1.5;margin-top:4px;">' + labEsc(a.waarom && a.waarom[ch.key]) + '</div></div>';
+    }).join('');
+    if (Array.isArray(a.overig) && a.overig.length) {
+      inhoud += '<div style="font-size:10px;color:#6b7280;letter-spacing:.2em;margin:10px 0 6px;">OVERIGE INSTELLINGEN</div>'
+        + a.overig.map(function(o) {
+          return '<div style="background:#0a0e16;border-radius:4px;padding:8px 12px;margin-bottom:6px;font-size:12px;color:#9ca3af;line-height:1.5;">'
+            + '<b style="color:#e5e7eb;">' + labEsc(o.naam) + ': ' + labEsc(o.waarde) + ' ' + labEsc(o.eenheid || '') + '</b><br>' + labEsc(o.waarom) + '</div>';
+        }).join('');
+    }
+    var wl = labRegelcheck(a.voorstel || {}, r.invoer.blowers);
+    if (wl.length) inhoud += '<div style="background:#2a1a00;border:1px solid #f59e0b66;border-radius:4px;padding:10px 12px;margin:10px 0;font-size:12px;color:#fcd34d;line-height:1.6;"><b>Regelcheck</b><br>' + wl.map(labEsc).join('<br>') + '</div>';
+    if (Array.isArray(a.let_op) && a.let_op.length) inhoud += '<div style="font-size:12px;color:#9ca3af;line-height:1.6;margin:10px 0;"><b style="color:#e5e7eb;">Let op tijdens de test</b><br>• ' + a.let_op.map(labEsc).join('<br>• ') + '</div>';
+    if (a.volgende_stap) inhoud += '<div style="font-size:12px;color:#9ca3af;line-height:1.6;margin:10px 0;"><b style="color:#e5e7eb;">Daarna</b><br>' + labEsc(a.volgende_stap) + '</div>';
+    if (a.vraag) inhoud += '<div style="background:#0a1a2a;border:1px solid #3b82f666;border-radius:4px;padding:10px 12px;margin:10px 0;font-size:13px;color:#93c5fd;"><b>Vraag van Claude:</b> ' + labEsc(a.vraag) + '</div>';
+    var zk = String(a.zekerheid || '').toLowerCase();
+    var zkKleur = zk === 'hoog' ? '#22c55e' : zk === 'middel' ? '#f59e0b' : '#ef4444';
+    inhoud += '<div style="font-size:12px;color:#9ca3af;line-height:1.5;margin:10px 0;"><b style="color:' + zkKleur + ';">Zekerheid: ' + labEsc(a.zekerheid) + '</b> · ' + labEsc(a.zekerheid_toelichting) + '</div>';
+  }
+  var u = r.usage;
+  if (u) inhoud += '<div style="font-size:10px;color:#4a6080;margin:8px 0;">Tokens: invoer ' + (u.input_tokens || 0) + ', uit cache ' + (u.cache_read_input_tokens || 0) + ', cache geschreven ' + (u.cache_creation_input_tokens || 0) + ', antwoord ' + (u.output_tokens || 0) + '</div>';
+  if (a && a.voorstel && Object.keys(a.voorstel).length) {
+    inhoud += '<div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px;">'
+      + '<button onclick="labOvernemen(' + i + ')" style="background:#0f1520;border:1px solid #22d3ee;border-radius:4px;color:#22d3ee;font-family:Rajdhani,sans-serif;font-weight:700;font-size:16px;padding:12px;cursor:pointer;">Neem voorstel over in de velden</button>'
+      + '<button onclick="labKlaar(' + i + ')" style="background:#0f1520;border:1px solid #22c55e;border-radius:4px;color:#22c55e;font-family:Rajdhani,sans-serif;font-weight:700;font-size:16px;padding:12px;cursor:pointer;">✓ Dit is de perfecte setting</button></div>';
+  }
+  return '<details class="card" ' + (open ? 'open' : '') + ' style="margin-bottom:10px;">'
+    + '<summary class="card-title" style="cursor:pointer;color:#22d3ee;">' + labEsc(kop) + '</summary>'
+    + '<div style="padding:14px 16px;">' + inhoud + '</div></details>';
+}
+
+function labRender() {
+  var n = _lab.rondes.length;
+  var el = document.getElementById('lab-uitkomst');
+  var html = '';
+  if (_lab.eind) {
+    var e = _lab.eind;
+    html += '<div class="card" style="border-color:#22c55e66;"><div class="card-title" style="color:#22c55e;">✓ Perfecte setting (ronde ' + e.ronde + ')</div><div style="padding:12px 16px;">'
+      + CHANNELS.map(function(ch) {
+        var x = e.voorstel && e.voorstel[ch.key];
+        return x ? '<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;"><span style="color:' + ch.color + ';">' + ch.label + '</span><b style="color:#e5e7eb;">' + x[0] + '°-' + x[1] + '°</b></div>' : '';
+      }).join('')
+      + '<div style="font-size:11px;color:#6b7280;margin-top:8px;">' + labEsc(e.materiaal) + ' · ' + labEsc(e.dikte) + ' mm · ' + labEsc(e.zpm) + ' ZPM · apart bewaard in het Lab</div></div></div>';
+  }
+  for (var i = n - 1; i >= 0; i--) html += labRondeHTML(_lab.rondes[i], i, i === n - 1);
+  el.innerHTML = html;
+  var vc = document.getElementById('lab-vorig-card');
+  if (vc) vc.style.display = n > 0 ? 'block' : 'none';
+  var btn = document.getElementById('lab-vraag-btn');
+  if (btn) btn.textContent = n > 0 ? '🧪 Vraag Claude, ronde ' + (n + 1) : '🧪 Vraag Claude';
+}
+
+function labOvernemen(i) {
+  var r = _lab.rondes[i];
+  if (!r || !r.antwoord) return;
+  var v = r.antwoord.voorstel || {};
+  CHANNELS.forEach(function(ch) {
+    if (v[ch.key]) { labSet('lab-blw-' + ch.key + '-on', v[ch.key][0]); labSet('lab-blw-' + ch.key + '-off', v[ch.key][1]); }
+  });
+  (r.antwoord.overig || []).forEach(function(o) {
+    var e = LAB_EXTRA.find(function(x) { return x[1] === o.veld; });
+    if (e && o.waarde !== undefined && o.waarde !== '' && !isNaN(parseFloat(o.waarde))) labSet(e[0], o.waarde);
+  });
+  toast('Overgenomen. Test op de machine en meld het resultaat');
+  document.getElementById('lab-content').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function labKlaar(i) {
+  var r = _lab.rondes[i];
+  if (!r || !r.antwoord) return;
+  _lab.eind = {
+    ronde: r.n, tijd: new Date().toISOString(), voorstel: r.antwoord.voorstel,
+    materiaal: r.invoer.materiaal, dikte: r.invoer.dikte, zpm: r.invoer.zpm,
+    breedte: r.invoer.breedte || null, lengte: r.invoer.lengte || null,
+    extra: r.invoer.extra || {}
+  };
+  labRender();
+  try { await labOpslaan(); toast('Perfecte setting bewaard in het Lab'); } catch (e) { toast('Opslaan mislukt', true); }
+}
+
+// ── bewaren (apart van recepten: Firebase "lab") ──
+async function labOpslaan() {
+  var inv = labLees();
+  var nu = new Date().toISOString();
+  if (!_lab.gemaakt) _lab.gemaakt = nu;
+  var doc = {
+    gemaakt: _lab.gemaakt, bijgewerkt: nu, operator: _operator || '',
+    materiaal: _labMat, dikte: inv.dikte || null, zpm: inv.zpm || null,
+    breedte: inv.breedte || null, lengte: inv.lengte || null,
+    status: _lab.eind ? 'KLAAR' : 'BEZIG', rondes: _lab.rondes, eind: _lab.eind || null
+  };
+  if (!_lab.key) { var res = await fbPost('lab', doc); _lab.key = res.name; }
+  else await fbPatch('lab/' + _lab.key, doc);
+}
+
+function labLeegVelden() {
+  ['lab-t','lab-s','lab-b','lab-l','lab-opmerking','lab-overig'].forEach(function(id) { labSet(id, ''); });
+  CHANNELS.forEach(function(ch) { labSet('lab-blw-' + ch.key + '-on', ''); labSet('lab-blw-' + ch.key + '-off', ''); });
+  LAB_EXTRA.forEach(function(e) { labSet(e[0], ''); });
+  _labKlachten = [];
+  document.querySelectorAll('.lab-chip').forEach(function(c) { c.classList.remove('active'); });
+  _labRes = ''; labKiesRes('');
+}
+
+function labNieuw() {
+  _lab = { key: null, gemaakt: null, rondes: [], eind: null };
+  labLeegVelden();
+  labKiesMat('LDPE');
+  document.getElementById('lab-status').textContent = '';
+  labRender();
+  toast('Nieuwe Lab-sessie');
+}
+
+async function labHistorie() {
+  var el = document.getElementById('lab-sessies-inhoud');
+  el.innerHTML = '<div style="text-align:center;padding:40px;color:#4a6080;font-size:12px;">Laden...</div>';
+  document.getElementById('s-lab-sessies').classList.add('active');
+  try {
+    var data = await fbGet('lab');
+    var lijst = data ? Object.entries(data).map(function(e) { return Object.assign({}, e[1], { _key: e[0] }); }) : [];
+    lijst.sort(function(a, b) { return String(b.gemaakt).localeCompare(String(a.gemaakt)); });
+    if (!lijst.length) { el.innerHTML = '<div style="text-align:center;padding:40px;color:#4a6080;font-size:12px;">Nog geen sessies</div>'; return; }
+    el.innerHTML = lijst.map(function(s) {
+      var rn = s.rondes ? (Array.isArray(s.rondes) ? s.rondes.length : Object.keys(s.rondes).length) : 0;
+      var kl = s.status === 'KLAAR';
+      return '<div onclick="labLaadSessie(\'' + s._key + '\')" style="background:#0f1520;border:1px solid #1a2540;border-left:4px solid ' + (kl ? '#22c55e' : '#22d3ee') + ';border-radius:4px;padding:12px 14px;margin-bottom:8px;cursor:pointer;">'
+        + '<div style="font-family:Rajdhani,sans-serif;font-weight:700;font-size:16px;color:#e5e7eb;">' + labEsc(s.materiaal) + ' · ' + labEsc(s.dikte) + ' mm · ' + labEsc(s.zpm) + ' ZPM</div>'
+        + '<div style="font-size:11px;color:#6b7280;margin-top:3px;">' + labEsc(String(s.gemaakt || '').slice(0, 16).replace('T', ' ')) + ' · ' + labEsc(s.operator) + ' · ' + rn + ' rondes · <span style="color:' + (kl ? '#22c55e' : '#22d3ee') + ';">' + (kl ? 'KLAAR' : 'BEZIG') + '</span></div></div>';
+    }).join('');
+  } catch (e) { el.innerHTML = '<div style="padding:30px;color:#ef4444;font-size:12px;">Laden mislukt</div>'; }
+}
+
+async function labLaadSessie(key) {
+  try {
+    var s = await fbGet('lab/' + key);
+    if (!s) { toast('Sessie niet gevonden', true); return; }
+    var rondes = s.rondes ? (Array.isArray(s.rondes) ? s.rondes : Object.values(s.rondes)) : [];
+    rondes = rondes.filter(Boolean).map(function(r) {
+      r.invoer = r.invoer || {};
+      r.invoer.blowers = r.invoer.blowers || {};
+      r.invoer.extra = r.invoer.extra || {};
+      r.invoer.klachten = r.invoer.klachten || [];
+      return r;
+    });
+    _lab = { key: key, gemaakt: s.gemaakt || null, rondes: rondes, eind: s.eind || null };
+    labLeegVelden();
+    labKiesMat(s.materiaal || 'LDPE');
+    var laatste = rondes.length ? rondes[rondes.length - 1].invoer : null;
+    var bron = laatste || {};
+    labSet('lab-t', bron.dikte || s.dikte || ''); labSet('lab-s', bron.zpm || s.zpm || '');
+    labSet('lab-b', bron.breedte || s.breedte || ''); labSet('lab-l', bron.lengte || s.lengte || '');
+    var bw = bron.blowers || {};
+    CHANNELS.forEach(function(ch) { if (bw[ch.key]) { labSet('lab-blw-' + ch.key + '-on', bw[ch.key][0]); labSet('lab-blw-' + ch.key + '-off', bw[ch.key][1]); } });
+    var ex = bron.extra || {};
+    LAB_EXTRA.forEach(function(e) { if (ex[e[1]]) labSet(e[0], ex[e[1]].waarde); });
+    labSet('lab-overig', bron.overig || '');
+    document.getElementById('s-lab-sessies').classList.remove('active');
+    labRender();
+    toast('Sessie geladen');
+  } catch (e) { toast('Laden mislukt', true); }
+}
+
 
 console.log('Hudson Sharp 5750W v' + APP_VERSION + ' geladen');
 </script>
