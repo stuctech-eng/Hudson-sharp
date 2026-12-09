@@ -4538,7 +4538,7 @@ async function labVraag() {
     st.textContent = 'Claude rekent... (kan een halve minuut duren)';
     var resp = await fetch(HENK_PROXY_URL, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
-      body: JSON.stringify({ system: system, messages: messages, max_tokens: 3000, temperature: 0.3 })
+      body: JSON.stringify({ system: system, messages: messages, max_tokens: 3000 })
     });
     var data = await resp.json();
     if (!resp.ok) throw new Error(data.error || ('Fout ' + resp.status));

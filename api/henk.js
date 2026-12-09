@@ -22,7 +22,6 @@ export default async function handler(req, res) {
     // Henkie stuurt niets extra's mee (blijft 1024). Het Lab vraagt meer ruimte voor een antwoord met uitleg.
     const maxTok = Math.min(Math.max(parseInt(max_tokens) || 1024, 256), 4096);
     const body = { model: 'claude-sonnet-5-5', max_tokens: maxTok, system: system, messages: messages };
-    if (typeof temperature === 'number') body.temperature = Math.min(Math.max(temperature, 0), 1);
 
     const call = (b) => fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
