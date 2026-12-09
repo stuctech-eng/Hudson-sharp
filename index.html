@@ -1282,6 +1282,14 @@ const TIMING = {
   middel: { lower:[60,280], upper:[110,300], lower_pipe:[20,210], upper_pipe:[30,190], out6:[80,300] },
   dik:    { lower:[50,270], upper:[90,300], lower_pipe:[27,220], upper_pipe:[30,200], out6:[135,358] },
 };
+// Optimale timing PER MATERIAAL. null = nog geen optimale waarden bekend (niet raden, eerst invullen).
+// LDPE/HDPE/Recyclaat gebruiken voorlopig dezelfde tabel; pas per type aan zodra de waarden bekend zijn.
+const TIMING_MAT = {
+  LDPE: TIMING,
+  HDPE: TIMING,
+  Recyclaat: TIMING,
+  KPP: null
+};
 
 // ═══════ STATE ═══════
 let _operator = null;
@@ -1923,7 +1931,7 @@ function renderDetail(r) {
     var wid = Math.max(0.4, dur / 360 * 100).toFixed(1);
     var afwijkt = optData && (on !== baseOn || off !== baseOff);
     // Bereken optimale waarden
-    var optTiming = berekenTiming(r.thickness);
+    var optTiming = berekenTiming(r.thickness, r.material) || {};
     var optOn  = optTiming[ch.key] ? optTiming[ch.key][0] : null;
     var optOff = optTiming[ch.key] ? optTiming[ch.key][1] : null;
     var afwijktVanOptimaal = optOn !== null && (on !== optOn || off !== optOff);
@@ -2015,7 +2023,7 @@ function bewerkRecept(key) {
   zetVeldGroen('f-l', r.length || '');
   zetVeldGroen('f-t', r.thickness || '');
   zetVeldGroen('f-s', r.speed || '220');
-  kiesMat(r.material || 'LDPE');
+  kiesMat(r.material || 'LDPE', true);
   // Laad bestaande blower waarden
   _huidigTiming = {};
   CHANNELS.forEach(function(ch) {
@@ -2061,7 +2069,7 @@ function resetNieuwForm() {
   if (fOp) fOp.value = _operator || '';
   setLeeg('f-w'); setLeeg('f-l'); setLeeg('f-t');
   zetVeldGroen('f-s', '220');
-  kiesMat('LDPE');
+  kiesMat('LDPE', true);
   _huidigTiming = null;
   _nieuwOpgeslaanKey = null;
   // Reset blower velden
@@ -2101,11 +2109,25 @@ function zetVeldGroen(id, val) {
   el.className = val ? 'groen' : 'leeg';
 }
 
-function kiesMat(mat) {
+function kiesMat(mat, stil) {
+  var vorige = _gekozenMat;
   _gekozenMat = mat;
   ['LDPE','HDPE','Recyclaat','KPP'].forEach(m => {
     document.getElementById('mat-'+m)?.classList.toggle('active', m === mat);
   });
+  // Materiaal gewisseld met de knop: waren de blowers nog de optimale van het vorige type, laad dan die van het nieuwe type
+  if (!stil && vorige !== mat) {
+    var t = parseFloat(document.getElementById('f-t')?.value);
+    if (t) {
+      var oud = berekenTiming(t, vorige);
+      var nogOptimaal = !oud ? false : CHANNELS.every(function(ch) {
+        var a = document.getElementById('f-blw-'+ch.key+'-on'), b = document.getElementById('f-blw-'+ch.key+'-off');
+        return a && b && parseInt(a.value) === oud[ch.key][0] && parseInt(b.value) === oud[ch.key][1];
+      });
+      var leeg = CHANNELS.every(function(ch) { var a = document.getElementById('f-blw-'+ch.key+'-on'); return !a || !a.value; });
+      if (nogOptimaal || leeg) laadOptimaalStil();
+    }
+  }
 }
 
 // Klant dropdown
@@ -2138,10 +2160,12 @@ function sluitKlantDD() {
 }
 
 // ═══════ BEREKENEN ═══════
-function berekenTiming(t) {
-  if (t <= 0.020) return TIMING.dun;
-  if (t <= 0.030) return TIMING.middel;
-  return TIMING.dik;
+function berekenTiming(t, mat) {
+  var tabel = TIMING_MAT[mat || 'LDPE'];
+  if (!tabel) return null;
+  if (t <= 0.020) return tabel.dun;
+  if (t <= 0.030) return tabel.middel;
+  return tabel.dik;
 }
 
 async function berekenEnSla() {
@@ -2166,7 +2190,8 @@ async function berekenEnSla() {
 
   if (!heeftVelden) {
     // Fallback: bereken automatisch
-    var basis = berekenTiming(t);
+    var basis = berekenTiming(t, _gekozenMat);
+    if (!basis) { toast('Geen optimale settings voor ' + _gekozenMat + ' — vul de blower waarden zelf in', true); return; }
     CHANNELS.forEach(function(ch) {
       timing[ch.key+'_on']  = basis[ch.key][0];
       timing[ch.key+'_off'] = basis[ch.key][1];
@@ -3130,7 +3155,14 @@ function laadOptimaalStil() {
   // Zelfde als laadOptimaal maar zonder toast
   var t = parseFloat(document.getElementById('f-t').value);
   if (!t) return;
-  var basis = berekenTiming(t);
+  var basis = berekenTiming(t, _gekozenMat);
+  if (!basis) {
+    _huidigTiming = {};
+    renderBlowerVelden();
+    var lb = document.getElementById('leer-banner');
+    if (lb) { lb.innerHTML = '⚠ Nog geen optimale settings voor <strong>' + _gekozenMat + '</strong> — vul de blower waarden in.'; lb.style.display = 'block'; }
+    return;
+  }
   _huidigTiming = {};
   CHANNELS.forEach(function(ch) {
     _huidigTiming[ch.key+'_on']  = basis[ch.key][0];
@@ -3154,7 +3186,6 @@ function _laadDoorvoerLeerdata() {
     var pool = _recepten.filter(function(r) {
       return Math.abs(r.thickness-t) < 0.005 && r.material === mat && r[key];
     });
-    if (!pool.length && t) pool = _recepten.filter(function(r) { return Math.abs(r.thickness-t)<0.005 && r[key]; });
     var vals = pool.map(function(r){return parseFloat(r[key]);}).filter(function(v){return !isNaN(v);});
     return vals.length ? (vals.reduce(function(a,b){return a+b;},0)/vals.length).toFixed(1) : null;
   }
@@ -3194,7 +3225,8 @@ function laadOptimaal() {
   var t = parseFloat(document.getElementById('f-t').value);
   if (!t) { toast('Vul eerst de dikte in', true); return; }
 
-  var basis = berekenTiming(t);
+  var basis = berekenTiming(t, _gekozenMat);
+  if (!basis) { toast('Nog geen optimale settings voor ' + _gekozenMat, true); return; }
   _huidigTiming = {};
   CHANNELS.forEach(function(ch) {
     _huidigTiming[ch.key+'_on']  = basis[ch.key][0];
@@ -3230,7 +3262,6 @@ function laadWerkelijk() {
     return Math.abs(r.width-w) < 1 && Math.abs(r.length-l) < 1;
   });
   var pool = exactVergelijk.length ? exactVergelijk : vergelijkbaar;
-  if (!pool.length) pool = _recepten.filter(function(r) { return Math.abs(r.thickness-t) < 0.005; });
 
   // Verzamel alle opties — alleen van GOEDGEKEURD en BEWEZEN recepten
   var betrouwbaar = pool.filter(function(r) {
@@ -3252,7 +3283,7 @@ function laadWerkelijk() {
 
   if (!alleOpties.length) {
     document.getElementById('werkelijk-info').textContent = 'Geen data';
-    document.getElementById('leer-banner').innerHTML = '⚠ Geen opties gevonden — optimale instellingen worden gebruikt.';
+    document.getElementById('leer-banner').innerHTML = '⚠ Geen opties gevonden voor ' + mat + ' ' + t + 'mm — optimale instellingen worden gebruikt.';
     document.getElementById('leer-banner').style.display = 'block';
     laadOptimaal();
     return;
