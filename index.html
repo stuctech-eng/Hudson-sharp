@@ -1300,8 +1300,10 @@ const TIMING_MAT = {
   LDPE: TIMING,
   HDPE: TIMING,
   Recyclaat: TIMING,
-  KPP: null
+  KPP: TIMING   // VOORSTEL: startpunt = bewezen tabel, nog geen eigen KPP-data
 };
+// Materialen waarvan de optimale waarden een voorstel zijn (nog niet bewezen met echte recepten)
+const TIMING_VOORSTEL = { KPP: true };
 
 // ═══════ STATE ═══════
 let _operator = null;
@@ -3184,6 +3186,10 @@ function laadOptimaalStil() {
     _huidigTiming[ch.key+'_off'] = basis[ch.key][1];
   });
   renderBlowerVelden();
+  if (TIMING_VOORSTEL[_gekozenMat]) {
+    var vb2 = document.getElementById('leer-banner');
+    if (vb2) { vb2.innerHTML = '⚠ <strong>' + _gekozenMat + '</strong>: optimale waarden zijn een <strong>voorstel</strong> (startpunt), nog niet bewezen.'; vb2.style.display = 'block'; }
+  }
   var bo = document.getElementById('btn-optimaal');
   var bw = document.getElementById('btn-werkelijk');
   if (bo) { bo.style.background='#f59e0b22'; bo.style.borderColor='#f59e0b'; bo.querySelector('div:nth-child(2)').style.color='#f59e0b'; }
@@ -3243,6 +3249,10 @@ function laadOptimaal() {
 
   var basis = berekenTiming(t, _gekozenMat);
   if (!basis) { toast('Nog geen optimale settings voor ' + _gekozenMat, true); return; }
+  if (TIMING_VOORSTEL[_gekozenMat]) {
+    var vb = document.getElementById('leer-banner');
+    if (vb) { vb.innerHTML = '⚠ <strong>' + _gekozenMat + '</strong>: dit is een <strong>voorstel</strong> (startpunt), nog niet bewezen. Pas aan via Opties en sla op.'; vb.style.display = 'block'; }
+  }
   _huidigTiming = {};
   CHANNELS.forEach(function(ch) {
     _huidigTiming[ch.key+'_on']  = basis[ch.key][0];
@@ -3813,7 +3823,7 @@ function henkBerekenLive() {
   }
 
   const catLabel = d <= 0.020 ? 'DUN (≤0.020mm)' : d <= 0.030 ? 'MIDDEL (0.021-0.030mm)' : 'DIK (>0.030mm)';
-  document.getElementById('henk-dikte-cat').textContent = catLabel;
+  document.getElementById('henk-dikte-cat').textContent = catLabel + (TIMING_VOORSTEL[_henkMat] ? ' · VOORSTEL (niet bewezen)' : '');
 
   const kanaalNamen = {
     lower: 'Onder Blazer', upper: 'Boven Blazer',
@@ -3951,7 +3961,7 @@ MATERIAAL:
 - Types: LDPE, HDPE, Recyclaat, KPP. Elk type heeft zijn EIGEN optimale setting en zijn eigen leerdata
 - Het materiaal staat in de context ("Materiaal: ..."). Houd er altijd rekening mee en meng nooit data van verschillende types
 - De timing tabel hieronder is voor LDPE, HDPE en Recyclaat (nog niet per type onderscheiden)
-- KPP: er zijn nog GEEN vaste optimale waarden. Noem voor KPP geen tabelwaarden, maar help op basis van de huidige instellingen en wat de operator ziet. Zeg eerlijk als je het niet zeker weet
+- KPP: er zijn nog GEEN bewezen waarden. Het startpunt in de app is hetzelfde als de tabel hieronder, alleen als VOORSTEL. Zeg bij KPP altijd dat het een voorstel is, wijk gerust af op basis van wat de operator ziet en zeg eerlijk als je het niet zeker weet
 
 TIMING TABEL:
 - Dun (≤0.020mm): lower[50-270°] upper[110-300°] lower_pipe[27-220°] upper_pipe[30-200°] uitgang6[60-250°]
