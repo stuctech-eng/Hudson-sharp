@@ -1408,7 +1408,11 @@ const TIMING_MAT = {
   LDPE: TIMING,
   HDPE: TIMING,
   Recyclaat: TIMING,
-  KPP: TIMING   // VOORSTEL: startpunt = bewezen tabel, nog geen eigen KPP-data
+  KPP: {        // VOORSTEL: bewezen tabel, maar onderpijp 10° eerder AAN dan bovenpijp (regel operator)
+    dun:    Object.assign({}, TIMING.dun,    { lower_pipe:[20,213] }),
+    middel: Object.assign({}, TIMING.middel, { lower_pipe:[20,210] }),
+    dik:    Object.assign({}, TIMING.dik,    { lower_pipe:[20,213] })
+  }
 };
 // Materialen waarvan de optimale waarden een voorstel zijn (nog niet bewezen met echte recepten)
 const TIMING_VOORSTEL = { KPP: true };
@@ -4215,7 +4219,7 @@ async function henkVerstuur(tekst) {
   } else if (henkApiKey) {
     // AI via Vercel proxy
     try {
-      const systemPrompt = HENK_KENNIS;
+      const systemPrompt = HENK_KENNISDOCUMENT + '\n\n' + HENK_KENNIS;
       const messages = henkGeschiedenis.slice(-10); // max 10 berichten context
       const resp = await fetch(HENK_PROXY_URL, {
         method: 'POST',
