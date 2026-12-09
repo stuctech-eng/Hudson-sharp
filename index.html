@@ -71,7 +71,7 @@ body{background:#070a10;color:#c8d8e8;font-family:'Share Tech Mono',monospace;mi
 .field input.blauw{border-color:#3b82f688;background:rgba(59,130,246,.04);color:#93c5fd;}
 .field input.readonly-field{border-color:#22c55e44;background:rgba(34,197,94,.04);color:#6ee7b7;cursor:default;}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.mat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+.mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
 .mat-btn{background:#0a0d14;border:1px solid #1a2540;border-radius:3px;color:#6b7280;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;padding:12px;cursor:pointer;}
 .mat-btn.active{background:rgba(245,158,11,.15);border-color:#f59e0b;color:#f59e0b;}
 
@@ -354,6 +354,7 @@ body{background:#070a10;color:#c8d8e8;font-family:'Share Tech Mono',monospace;mi
             <button class="mat-btn active" id="mat-LDPE" onclick="kiesMat('LDPE')">LDPE</button>
             <button class="mat-btn" id="mat-HDPE" onclick="kiesMat('HDPE')">HDPE</button>
             <button class="mat-btn" id="mat-Recyclaat" onclick="kiesMat('Recyclaat')">Recyclaat</button>
+            <button class="mat-btn" id="mat-KPP" onclick="kiesMat('KPP')">KPP</button>
           </div>
         </div>
         <div class="field">
@@ -2102,7 +2103,7 @@ function zetVeldGroen(id, val) {
 
 function kiesMat(mat) {
   _gekozenMat = mat;
-  ['LDPE','HDPE','Recyclaat'].forEach(m => {
+  ['LDPE','HDPE','Recyclaat','KPP'].forEach(m => {
     document.getElementById('mat-'+m)?.classList.toggle('active', m === mat);
   });
 }
