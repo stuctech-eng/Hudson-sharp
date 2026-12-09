@@ -1307,6 +1307,7 @@ let _delOptieNr = null;
 let _huidigOptieNr = null;
 let _nieuwOpgeslaanKey = null;
 let _gekozenMat = 'LDPE';
+let _blowerVergrendeld = false; // bij Bewerk recept: blower settings alleen via Opties aan te passen (admin uitgezonderd)
 let _huidigTiming = null;
 let _openGroepen = new Set();
 
@@ -2005,6 +2006,7 @@ async function zegOptieAf(key) {
 function nieuwRecept() {
   document.getElementById('nieuw-titel').textContent = 'Nieuw Recept';
   document.getElementById('s-nieuw').dataset.editKey = '';
+  _blowerVergrendeld = false;
   resetNieuwForm();
   ga('s-nieuw');
   // Direct optimale laden als dikte al bekend (edit mode) anders wachten
@@ -2025,6 +2027,7 @@ function bewerkRecept(key) {
   zetVeldGroen('f-s', r.speed || '220');
   kiesMat(r.material || 'LDPE', true);
   // Laad bestaande blower waarden
+  _blowerVergrendeld = !_isAdmin;
   _huidigTiming = {};
   CHANNELS.forEach(function(ch) {
     _huidigTiming[ch.key+'_on']  = r[ch.key+'_on']  || 0;
@@ -3204,6 +3207,7 @@ function _laadDoorvoerLeerdata() {
 }
 
 function renderBlowerVelden() {
+  var blokkeerBlower = "toast('Optimale settings zijn beveiligd — sla je aanpassing op als Optie', true)";
   var html = CHANNELS.map(function(ch) {
     var onVal  = _huidigTiming[ch.key+'_on']  || '';
     var offVal = _huidigTiming[ch.key+'_off'] || '';
@@ -3212,9 +3216,9 @@ function renderBlowerVelden() {
       + '<div style="font-family:Rajdhani,sans-serif;font-weight:700;font-size:14px;color:'+ch.color+';margin-bottom:8px;">'+ch.label+'</div>'
       + '<div class="grid2" style="gap:8px;">'
       + '<div class="field" style="margin:0;"><label>AAN (°)</label>'
-      + '<input id="f-blw-'+ch.key+'-on" type="text" readonly value="'+onVal+'" class="'+cls+'" style="cursor:pointer;" onclick="openNumpad(\'f-blw-'+ch.key+'-on\',\'integer\',\''+ch.label+' AAN\')"></div>'
+      + '<input id="f-blw-'+ch.key+'-on" type="text" readonly value="'+onVal+'" class="'+cls+'" style="cursor:pointer;" onclick="'+(_blowerVergrendeld ? blokkeerBlower : 'openNumpad(\'f-blw-'+ch.key+'-on\',\'integer\',\''+ch.label+' AAN\')')+'"></div>'
       + '<div class="field" style="margin:0;"><label>UIT (°)</label>'
-      + '<input id="f-blw-'+ch.key+'-off" type="text" readonly value="'+offVal+'" class="'+cls+'" style="cursor:pointer;" onclick="openNumpad(\'f-blw-'+ch.key+'-off\',\'integer\',\''+ch.label+' UIT\')"></div>'
+      + '<input id="f-blw-'+ch.key+'-off" type="text" readonly value="'+offVal+'" class="'+cls+'" style="cursor:pointer;" onclick="'+(_blowerVergrendeld ? blokkeerBlower : 'openNumpad(\'f-blw-'+ch.key+'-off\',\'integer\',\''+ch.label+' UIT\')')+'"></div>'
       + '</div></div>';
   }).join('');
   document.getElementById('blower-velden').innerHTML = html;
