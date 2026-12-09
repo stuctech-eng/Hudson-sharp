@@ -1007,6 +1007,13 @@ button,[onclick],input,select,textarea,label{touch-action:manipulation;-webkit-t
 
     <!-- Invoer sectie -->
     <div id="henk-invoer" style="padding:12px 16px;border-bottom:1px solid #1a2540;background:#070a10;">
+      <div style="font-size:9px;color:#6b7280;letter-spacing:.15em;margin-bottom:4px;">MATERIAAL</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;">
+        <button class="mat-btn henk-mat active" id="henk-mat-LDPE" onclick="henkKiesMat('LDPE')" style="font-size:13px;padding:9px 2px;">LDPE</button>
+        <button class="mat-btn henk-mat" id="henk-mat-HDPE" onclick="henkKiesMat('HDPE')" style="font-size:13px;padding:9px 2px;">HDPE</button>
+        <button class="mat-btn henk-mat" id="henk-mat-Recyclaat" onclick="henkKiesMat('Recyclaat')" style="font-size:13px;padding:9px 2px;">Recycl.</button>
+        <button class="mat-btn henk-mat" id="henk-mat-KPP" onclick="henkKiesMat('KPP')" style="font-size:13px;padding:9px 2px;">KPP</button>
+      </div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
         <div>
           <div style="font-size:9px;color:#6b7280;letter-spacing:.15em;margin-bottom:4px;">BREEDTE (mm)</div>
@@ -3777,6 +3784,16 @@ function henkInit() {
   document.getElementById('henk-stuur-btn').style.opacity = '1';
 }
 
+let _henkMat = 'LDPE';
+function henkKiesMat(mat) {
+  _henkMat = mat;
+  ['LDPE','HDPE','Recyclaat','KPP'].forEach(function(m) {
+    var el = document.getElementById('henk-mat-' + m);
+    if (el) el.classList.toggle('active', m === mat);
+  });
+  henkBerekenLive();
+}
+
 function henkBerekenLive() {
   const b = parseFloat(document.getElementById('henk-b').value);
   const l = parseFloat(document.getElementById('henk-l').value);
@@ -3787,8 +3804,13 @@ function henkBerekenLive() {
     return;
   }
 
-  const t = berekenTiming(d);
-  if (!t) return;
+  const t = berekenTiming(d, _henkMat);
+  if (!t) {
+    document.getElementById('henk-dikte-cat').textContent = '';
+    document.getElementById('henk-theorie-inhoud').innerHTML = '<div style="grid-column:1/3;font-size:12px;color:#f59e0b;">Nog geen optimale settings voor ' + _henkMat + '.</div>';
+    document.getElementById('henk-theorie').style.display = 'block';
+    return;
+  }
 
   const catLabel = d <= 0.020 ? 'DUN (≤0.020mm)' : d <= 0.030 ? 'MIDDEL (0.021-0.030mm)' : 'DIK (>0.030mm)';
   document.getElementById('henk-dikte-cat').textContent = catLabel;
@@ -3877,9 +3899,9 @@ async function henkVerstuur(tekst) {
   const l = lEl ? lEl.value : '';
   const d = dEl ? dEl.value : '';
 
-  let context = '';
+  let context = `Materiaal: ${_henkMat}. `;
   if (b || l || d) {
-    context = `Huidige zak: ${b ? b+'mm breed' : ''}${l ? ' × '+l+'mm lang' : ''}${d ? ', dikte '+d+'mm' : ''}. `;
+    context += `Huidige zak: ${b ? b+'mm breed' : ''}${l ? ' × '+l+'mm lang' : ''}${d ? ', dikte '+d+'mm' : ''}. `;
     if (d) {
       const cat = parseFloat(d) <= 0.020 ? 'DUN' : parseFloat(d) <= 0.030 ? 'MIDDEL' : 'DIK';
       context += `Categorie: ${cat}. `;
@@ -3924,6 +3946,12 @@ async function henkVerstuur(tekst) {
       const systemPrompt = `Je bent Henkie, een doorgewinterde machineoperator met 25 jaar ervaring op de Hudson Sharp 5750W wicket bag machine. Je spreekt altijd Nederlands. Je antwoorden zijn kort, praktisch en direct — geen lange uitleg, gewoon wat de operator moet doen. Geef altijd een concrete actie. Nooit meer dan 3 zinnen.
 
 MACHINEFLOW: Afrolstand → Invoerollen → Danser → Vouwdriehoek → Hoofd Doorvoerrollen + blaaspijpjes → Lasrol + Lasmes + Neerwaartse blaaspijpjes → Aflegtafel → Vacuumarmen → Stapelpinnen
+
+MATERIAAL:
+- Types: LDPE, HDPE, Recyclaat, KPP. Elk type heeft zijn EIGEN optimale setting en zijn eigen leerdata
+- Het materiaal staat in de context ("Materiaal: ..."). Houd er altijd rekening mee en meng nooit data van verschillende types
+- De timing tabel hieronder is voor LDPE, HDPE en Recyclaat (nog niet per type onderscheiden)
+- KPP: er zijn nog GEEN vaste optimale waarden. Noem voor KPP geen tabelwaarden, maar help op basis van de huidige instellingen en wat de operator ziet. Zeg eerlijk als je het niet zeker weet
 
 TIMING TABEL:
 - Dun (≤0.020mm): lower[50-270°] upper[110-300°] lower_pipe[27-220°] upper_pipe[30-200°] uitgang6[60-250°]
@@ -4161,6 +4189,7 @@ function henkReset() {
   document.getElementById('henk-b').value = '';
   document.getElementById('henk-l').value = '';
   document.getElementById('henk-d').value = '';
+  henkKiesMat('LDPE');
   document.getElementById('henk-theorie').style.display = 'none';
 }
 
